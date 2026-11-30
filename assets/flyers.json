@@ -1,5 +1,5 @@
 {
-    "last_updated": "2026-11-30 04:41:58",
+    "last_updated": "2026-11-30 16:46:53",
     "flyers": [
         {
             "store": "Aldi",
@@ -309,11 +309,29 @@
         },
         {
             "store": "Tesco",
+            "title": "Tesco Hipermarket akciós újság, jövő hét: 12.03.–12.09.",
+            "url": "https://www.tesco.hu/akciok/katalogusok/hipermarket/tesco-ujsag-2026-12-03/1",
+            "kategoria": "haztartas",
+            "valid_from": "2026-12-03",
+            "valid_to": "2026-12-09",
+            "valtozat": "Hipermarket"
+        },
+        {
+            "store": "Tesco",
             "title": "Tesco Szupermarket akciós újság, 11.26.–12.02.",
             "url": "https://www.tesco.hu/akciok/katalogusok/szupermarket/tesco-ujsag-2026-11-26/1",
             "kategoria": "haztartas",
             "valid_from": "2026-11-26",
             "valid_to": "2026-12-02",
+            "valtozat": "Szupermarket"
+        },
+        {
+            "store": "Tesco",
+            "title": "Tesco Szupermarket akciós újság, jövő hét: 12.03.–12.09.",
+            "url": "https://www.tesco.hu/akciok/katalogusok/szupermarket/tesco-ujsag-2026-12-03/1",
+            "kategoria": "haztartas",
+            "valid_from": "2026-12-03",
+            "valid_to": "2026-12-09",
             "valtozat": "Szupermarket"
         },
         {
@@ -444,15 +462,6 @@
         },
         {
             "store": "Metro",
-            "title": "Metro Ázsiai ízek, 07.01.-tól",
-            "url": "https://katalogus.metro.hu/azsiai-izek-katalogus/page/1",
-            "kategoria": "haztartas",
-            "valid_from": "2026-07-01",
-            "valid_to": null,
-            "valtozat": null
-        },
-        {
-            "store": "Metro",
             "title": "Metro Karácsonyi halelőrendelés, 11.30.–12.18.",
             "url": "https://katalogus.metro.hu/karacsonyi-halelorendeles/page/1",
             "kategoria": "haztartas",
@@ -462,11 +471,20 @@
         },
         {
             "store": "Metro",
-            "title": "Metro Mindenünk a kávé!, 09.01.-tól",
-            "url": "https://katalogus.metro.hu/mindenunk-a-kave-katalogus-apyprpvw6qp9/page/1",
+            "title": "Metro Márkák katalógus, jövő hét: 12.01.–12.23.",
+            "url": "https://katalogus.metro.hu/markak-katalogus-2026-12/page/1",
             "kategoria": "haztartas",
-            "valid_from": "2026-09-01",
-            "valid_to": null,
+            "valid_from": "2026-12-01",
+            "valid_to": "2026-12-23",
+            "valtozat": null
+        },
+        {
+            "store": "Metro",
+            "title": "Metro Nagy ajánlatok kiskereskedőknek, jövő hét: 12.01.–12.31.",
+            "url": "https://katalogus.metro.hu/nagyajanlatok-kiskereskedoknek-2026-12/page/1",
+            "kategoria": "haztartas",
+            "valid_from": "2026-12-01",
+            "valid_to": "2026-12-31",
             "valtozat": null
         },
         {
@@ -512,7 +530,12 @@
             "kategoria": "haztartas",
             "valid_from": "2026-11-26",
             "valid_to": "2026-12-02",
-            "valtozat": "Coop Alföld"
+            "valtozat": null,
+            "valtozatok": [
+                "Alföld – abc, szuper",
+                "Alföld – Szuper Plusz",
+                "Hunor – abc, szuper"
+            ]
         },
         {
             "store": "Coop",
@@ -521,7 +544,11 @@
             "kategoria": "haztartas",
             "valid_from": "2026-12-03",
             "valid_to": "2026-12-09",
-            "valtozat": "Coop Alföld"
+            "valtozat": null,
+            "valtozatok": [
+                "Alföld – abc, szuper",
+                "Hunor – abc, szuper"
+            ]
         },
         {
             "store": "Coop",
@@ -530,7 +557,12 @@
             "kategoria": "haztartas",
             "valid_from": "2026-11-26",
             "valid_to": "2026-12-02",
-            "valtozat": "Coop Észak-Kelet"
+            "valtozat": null,
+            "valtozatok": [
+                "Észak-Kelet – abc, szuper",
+                "Észak-Kelet – Szuper Plusz",
+                "Észak-Kelet – mini"
+            ]
         },
         {
             "store": "Coop",
@@ -539,7 +571,10 @@
             "kategoria": "haztartas",
             "valid_from": "2026-12-03",
             "valid_to": "2026-12-09",
-            "valtozat": "Coop Észak-Kelet"
+            "valtozat": null,
+            "valtozatok": [
+                "Észak-Kelet – abc, szuper"
+            ]
         },
         {
             "store": "Coop",
@@ -548,7 +583,10 @@
             "kategoria": "haztartas",
             "valid_from": "2026-11-12",
             "valid_to": "2026-12-02",
-            "valtozat": "Coop Hétforrás"
+            "valtozat": null,
+            "valtozatok": [
+                "Hétforrás – abc, szuper"
+            ]
         },
         {
             "store": "Coop",
@@ -557,7 +595,11 @@
             "kategoria": "haztartas",
             "valid_from": "2026-11-19",
             "valid_to": "2026-12-02",
-            "valtozat": "Coop Mecsek"
+            "valtozat": null,
+            "valtozatok": [
+                "Mecsek – abc, szuper",
+                "Mecsek – mini"
+            ]
         },
         {
             "store": "Coop",
@@ -566,7 +608,11 @@
             "kategoria": "haztartas",
             "valid_from": "2026-11-19",
             "valid_to": "2026-12-02",
-            "valtozat": "Coop Nyírzem"
+            "valtozat": null,
+            "valtozatok": [
+                "Nyírzem/Szabolcs – abc, szuper",
+                "Nyírzem/Szabolcs – mini"
+            ]
         },
         {
             "store": "Coop",
@@ -575,7 +621,13 @@
             "kategoria": "haztartas",
             "valid_from": "2026-12-03",
             "valid_to": "2026-12-09",
-            "valtozat": "Coop országos"
+            "valtozat": null,
+            "valtozatok": [
+                "Hétforrás – abc, szuper",
+                "Mecsek – abc, szuper",
+                "Nyírzem/Szabolcs – abc, szuper",
+                "Honi – abc, szuper"
+            ]
         },
         {
             "store": "Coop",
@@ -584,7 +636,12 @@
             "kategoria": "haztartas",
             "valid_from": "2026-11-26",
             "valid_to": "2026-12-02",
-            "valtozat": "Coop Tisza"
+            "valtozat": null,
+            "valtozatok": [
+                "Tisza – abc, szuper",
+                "Tisza – Szuper Plusz",
+                "Tisza – mini"
+            ]
         },
         {
             "store": "Coop",
@@ -593,7 +650,10 @@
             "kategoria": "haztartas",
             "valid_from": "2026-12-03",
             "valid_to": "2026-12-09",
-            "valtozat": "Coop Tisza"
+            "valtozat": null,
+            "valtozatok": [
+                "Tisza – abc, szuper"
+            ]
         },
         {
             "store": "Coop",
@@ -602,7 +662,10 @@
             "kategoria": "haztartas",
             "valid_from": "2026-12-03",
             "valid_to": "2026-12-23",
-            "valtozat": "Hunor Coop"
+            "valtozat": null,
+            "valtozatok": [
+                "Hunor – abc, szuper"
+            ]
         },
         {
             "store": "Coop",
@@ -611,7 +674,10 @@
             "kategoria": "haztartas",
             "valid_from": "2026-12-03",
             "valid_to": "2026-12-09",
-            "valtozat": "Coop Alföld"
+            "valtozat": null,
+            "valtozatok": [
+                "Alföld – Szuper Plusz"
+            ]
         },
         {
             "store": "Coop",
@@ -620,7 +686,10 @@
             "kategoria": "haztartas",
             "valid_from": "2026-12-03",
             "valid_to": "2026-12-09",
-            "valtozat": "Coop Észak-Kelet"
+            "valtozat": null,
+            "valtozatok": [
+                "Észak-Kelet – Szuper Plusz"
+            ]
         },
         {
             "store": "Coop",
@@ -629,7 +698,10 @@
             "kategoria": "haztartas",
             "valid_from": "2026-12-03",
             "valid_to": "2026-12-09",
-            "valtozat": "Coop Tisza"
+            "valtozat": null,
+            "valtozatok": [
+                "Tisza – Szuper Plusz"
+            ]
         },
         {
             "store": "CBA",
@@ -678,6 +750,15 @@
         },
         {
             "store": "Privát",
+            "title": "Privát akciós újság, jövő hét: 12.03.–12.09.",
+            "url": "https://drive.google.com/file/d/1SFmc1siflNro5quKd-SZPOhHQ9ylmLDH/view?usp=sharing&v=p_20261203_20261209_page-0001",
+            "kategoria": "haztartas",
+            "valid_from": "2026-12-03",
+            "valid_to": "2026-12-09",
+            "valtozat": "PRIVÁT"
+        },
+        {
+            "store": "Privát",
             "title": "Privát Déli vármegyék akciós újság, 11.26.–12.02.",
             "url": "https://drive.google.com/file/d/1cbvsBO0rvc5mCMUe_A32yFxG6mkFgdbF/view?usp=sharing&v=Privat-hansa-lanc_46_page-0001",
             "kategoria": "haztartas",
@@ -687,11 +768,29 @@
         },
         {
             "store": "Privát",
+            "title": "Privát Déli vármegyék akciós újság, jövő hét: 12.03.–12.09.",
+            "url": "https://drive.google.com/file/d/1GRppxh9EsRyiBanesRVPEln1nRLhMcyP/view?usp=sharing&v=Privat-hansa-lanc_47_page-0001",
+            "kategoria": "haztartas",
+            "valid_from": "2026-12-03",
+            "valid_to": "2026-12-09",
+            "valtozat": "DÉLI VÁRMEGYÉK"
+        },
+        {
+            "store": "Privát",
             "title": "Privát MAX akciós újság, 11.26.–12.02.",
             "url": "https://drive.google.com/file/d/1b_fuO43TBfaamsBSflRwiEAyvYgyqyVe/view?usp=sharing&v=pm_20261126_20261202_page-0001",
             "kategoria": "haztartas",
             "valid_from": "2026-11-26",
             "valid_to": "2026-12-02",
+            "valtozat": "PRIVÁT MAX"
+        },
+        {
+            "store": "Privát",
+            "title": "Privát MAX akciós újság, jövő hét: 12.03.–12.09.",
+            "url": "https://drive.google.com/file/d/1o9vVOXuA_aqS_2aJ9PYkT3a9NyiYZmFy/view?usp=sharing&v=pm_20261203_20261209_compressed_page-0001",
+            "kategoria": "haztartas",
+            "valid_from": "2026-12-03",
+            "valid_to": "2026-12-09",
             "valtozat": "PRIVÁT MAX"
         }
     ]
