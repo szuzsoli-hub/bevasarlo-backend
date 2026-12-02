@@ -1,5 +1,5 @@
 {
-    "last_updated": "2026-12-02 04:44:36",
+    "last_updated": "2026-12-02 16:45:17",
     "flyers": [
         {
             "store": "Aldi",
@@ -723,11 +723,11 @@
         },
         {
             "store": "Príma Szeged",
-            "title": "Príma Szeged (Príma 5, Nova, Cédrus, Mórahalom), 11.26.–12.02.",
-            "url": "https://issuu.com/dataedgekft/docs/prima_47_het_205x293mm_scpaper?v=261125112735",
+            "title": "Príma Szeged (Príma 5, Nova, Cédrus, Mórahalom), jövő hét: 12.03.–12.09.",
+            "url": "https://issuu.com/dataedgekft/docs/prima_47_het_205x293mm_scpaper?v=261202111256",
             "kategoria": "haztartas",
-            "valid_from": "2026-11-26",
-            "valid_to": "2026-12-02",
+            "valid_from": "2026-12-03",
+            "valid_to": "2026-12-09",
             "valtozat": null
         },
         {
