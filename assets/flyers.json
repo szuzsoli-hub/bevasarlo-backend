@@ -1,5 +1,5 @@
 {
-    "last_updated": "2026-12-03 04:45:13",
+    "last_updated": "2026-12-03 16:45:07",
     "flyers": [
         {
             "store": "Aldi",
@@ -252,6 +252,15 @@
             "valid_from": "2026-12-03",
             "valid_to": "2026-12-09",
             "valtozat": "Szupermarket"
+        },
+        {
+            "store": "Auchan",
+            "title": "Auchan Bor ajánlataink, 12.03.–12.09.",
+            "url": "https://reklamujsag.auchan.hu/online-katalogusok/2026/s49/2026-12-03-12-09-bor-ajanlataink/",
+            "kategoria": "haztartas",
+            "valid_from": "2026-12-03",
+            "valid_to": "2026-12-09",
+            "valtozat": "Hipermarket"
         },
         {
             "store": "Auchan",
