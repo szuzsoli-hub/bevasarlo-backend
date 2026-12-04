@@ -1,5 +1,5 @@
 {
-    "last_updated": "2026-12-03 16:45:07",
+    "last_updated": "2026-12-04 16:44:47",
     "flyers": [
         {
             "store": "Aldi",
@@ -111,6 +111,15 @@
         },
         {
             "store": "Spar",
+            "title": "SPAR szórólap, jövő hét: 12.10.–12.16.",
+            "url": "https://www.spar.hu/ajanlatok/spar/261210-1-spar-szorolap-p",
+            "kategoria": "haztartas",
+            "valid_from": "2026-12-10",
+            "valid_to": "2026-12-16",
+            "valtozat": "SPAR"
+        },
+        {
+            "store": "Spar",
             "title": "INTERSPAR szórólap, 12.03.–12.09.",
             "url": "https://www.spar.hu/ajanlatok/interspar/261203-2-interspar-szorolap",
             "kategoria": "haztartas",
@@ -120,11 +129,29 @@
         },
         {
             "store": "Spar",
+            "title": "INTERSPAR szórólap, jövő hét: 12.10.–12.16.",
+            "url": "https://www.spar.hu/ajanlatok/interspar/261210-2-interspar-szorolap-p",
+            "kategoria": "haztartas",
+            "valid_from": "2026-12-10",
+            "valid_to": "2026-12-16",
+            "valtozat": "INTERSPAR"
+        },
+        {
+            "store": "Spar",
             "title": "SPAR market és City SPAR szórólap, 12.03.–12.09.",
             "url": "https://www.spar.hu/ajanlatok/spar-market/261203-4-spar-market-city-spar",
             "kategoria": "haztartas",
             "valid_from": "2026-12-03",
             "valid_to": "2026-12-09",
+            "valtozat": "SPAR market"
+        },
+        {
+            "store": "Spar",
+            "title": "SPAR market és City SPAR szórólap, jövő hét: 12.10.–12.16.",
+            "url": "https://www.spar.hu/ajanlatok/spar-market/261210-3-spar-market-city-spar",
+            "kategoria": "haztartas",
+            "valid_from": "2026-12-10",
+            "valid_to": "2026-12-16",
             "valtozat": "SPAR market"
         },
         {
@@ -165,6 +192,15 @@
         },
         {
             "store": "Spar",
+            "title": "City SPAR Budapest, Fehérvári út – üzletmegújulás, jövő hét: 12.10.–12.16.",
+            "url": "https://www.spar.hu/ajanlatok/spar-market/261210-4-city-spar-bp-fehervari-ut-uzlet-megujulas",
+            "kategoria": "haztartas",
+            "valid_from": "2026-12-10",
+            "valid_to": "2026-12-16",
+            "valtozat": "SPAR market"
+        },
+        {
+            "store": "Spar",
             "title": "INTERSPAR Keszthely újranyitás, 12.03.–12.09.",
             "url": "https://www.spar.hu/ajanlatok/interspar/261203-3-interspar-keszthely-uzlet-ujranyitas",
             "kategoria": "haztartas",
@@ -179,6 +215,15 @@
             "kategoria": "haztartas",
             "valid_from": "2026-12-03",
             "valid_to": "2026-12-09",
+            "valtozat": "SPAR market"
+        },
+        {
+            "store": "Spar",
+            "title": "SPAR market Nagykapornak, Zalalövő szórólap, jövő hét: 12.10.–12.16.",
+            "url": "https://www.spar.hu/ajanlatok/spar-market/261210-5-spar-market-nagykapornak-zalalovo-szorolap",
+            "kategoria": "haztartas",
+            "valid_from": "2026-12-10",
+            "valid_to": "2026-12-16",
             "valtozat": "SPAR market"
         },
         {
@@ -257,6 +302,15 @@
             "store": "Auchan",
             "title": "Auchan Bor ajánlataink, 12.03.–12.09.",
             "url": "https://reklamujsag.auchan.hu/online-katalogusok/2026/s49/2026-12-03-12-09-bor-ajanlataink/",
+            "kategoria": "haztartas",
+            "valid_from": "2026-12-03",
+            "valid_to": "2026-12-09",
+            "valtozat": "Hipermarket"
+        },
+        {
+            "store": "Auchan",
+            "title": "Auchan heti ajándék ajánlataink, 12.03.–12.09.",
+            "url": "https://reklamujsag.auchan.hu/online-katalogusok/2026/s49/2026-12-03-12-09-heti-ajandek-ajanlataink/",
             "kategoria": "haztartas",
             "valid_from": "2026-12-03",
             "valid_to": "2026-12-09",
