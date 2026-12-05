@@ -1,5 +1,5 @@
 {
-    "last_updated": "2026-12-04 16:44:47",
+    "last_updated": "2026-12-05 04:44:50",
     "flyers": [
         {
             "store": "Aldi",
@@ -12,11 +12,11 @@
         },
         {
             "store": "Aldi",
-            "title": "ALDI Középső sor, 11.26.-tól",
-            "url": "https://szorolap.aldi.hu/aldi_kozepso_sor_2026_kw48",
-            "kategoria": "egyeb",
-            "valid_from": "2026-11-26",
-            "valid_to": null,
+            "title": "ALDI akciós újság, jövő hét: 12.10.–12.16.",
+            "url": "https://szorolap.aldi.hu/aldi_online_akcios_ujsag_2026_kw50",
+            "kategoria": "haztartas",
+            "valid_from": "2026-12-10",
+            "valid_to": "2026-12-16",
             "valtozat": null
         },
         {
@@ -29,12 +29,30 @@
             "valtozat": null
         },
         {
+            "store": "Aldi",
+            "title": "ALDI Középső sor, jövő hét: 12.10.-tól",
+            "url": "https://szorolap.aldi.hu/aldi_kozepso_sor_2026_kw50",
+            "kategoria": "egyeb",
+            "valid_from": "2026-12-10",
+            "valid_to": null,
+            "valtozat": null
+        },
+        {
             "store": "Lidl",
             "title": "Lidl akciós újság, 12.03.–12.09.",
             "url": "https://www.lidl.hu/l/hu/ujsag/akcios-ujsag-49-het-2026/ar/0?lf=HHZ",
             "kategoria": "haztartas",
             "valid_from": "2026-12-03",
             "valid_to": "2026-12-09",
+            "valtozat": null
+        },
+        {
+            "store": "Lidl",
+            "title": "Lidl akciós újság, jövő hét: 12.10.–12.16.",
+            "url": "https://www.lidl.hu/l/hu/ujsag/akcios-ujsag-50-het-2026/ar/0?lf=HHZ",
+            "kategoria": "haztartas",
+            "valid_from": "2026-12-10",
+            "valid_to": "2026-12-16",
             "valtozat": null
         },
         {
@@ -66,11 +84,38 @@
         },
         {
             "store": "Lidl",
+            "title": "Lidl regionális akciók – Balatonfűzfő, jövő hét: 12.10.–12.13.",
+            "url": "https://www.lidl.hu/l/hu/ujsag/regionalis-akciok-balatonfuzfo-vizmu-utca-50het/ar/0?lf=HHZ",
+            "kategoria": "haztartas",
+            "valid_from": "2026-12-10",
+            "valid_to": "2026-12-13",
+            "valtozat": null
+        },
+        {
+            "store": "Lidl",
+            "title": "Lidl regionális akciók – Debrecen, jövő hét: 12.10.–12.13.",
+            "url": "https://www.lidl.hu/l/hu/ujsag/regionalis-nyito-akciok-debrecen-50het/ar/0?lf=HHZ",
+            "kategoria": "haztartas",
+            "valid_from": "2026-12-10",
+            "valid_to": "2026-12-13",
+            "valtozat": null
+        },
+        {
+            "store": "Lidl",
             "title": "Lidl nonfood kínálat, 12.03.–12.09.",
             "url": "https://www.lidl.hu/l/hu/ujsag/akcios-ujsag-nonfood-49-het-2026/ar/0?lf=HHZ",
             "kategoria": "egyeb",
             "valid_from": "2026-12-03",
             "valid_to": "2026-12-09",
+            "valtozat": null
+        },
+        {
+            "store": "Lidl",
+            "title": "Lidl nonfood kínálat, jövő hét: 12.10.–12.16.",
+            "url": "https://www.lidl.hu/l/hu/ujsag/akcios-ujsag-nonfood-50-het-2026/ar/0?lf=HHZ",
+            "kategoria": "egyeb",
+            "valid_from": "2026-12-10",
+            "valid_to": "2026-12-16",
             "valtozat": null
         },
         {
@@ -535,7 +580,7 @@
         },
         {
             "store": "CBA",
-            "title": "CBA és Príma havi ajánlat (óriásplakát), jövő hét: 12.05.–12.31.",
+            "title": "CBA és Príma havi ajánlat (óriásplakát), 12.05.–12.31.",
             "url": "https://www.cba.hu/aktualis-ajanlataink/?v=CBA-Prima_OP_december",
             "kategoria": "haztartas",
             "valid_from": "2026-12-05",
@@ -544,7 +589,7 @@
         },
         {
             "store": "CBA Príma",
-            "title": "CBA és Príma havi ajánlat (óriásplakát), jövő hét: 12.05.–12.31.",
+            "title": "CBA és Príma havi ajánlat (óriásplakát), 12.05.–12.31.",
             "url": "https://www.prima.hu/aktualis-ajanlataink/?v=CBA-Prima_OP_december",
             "kategoria": "haztartas",
             "valid_from": "2026-12-05",
