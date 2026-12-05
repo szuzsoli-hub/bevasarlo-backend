@@ -1,5 +1,5 @@
 {
-    "last_updated": "2026-12-05 04:44:50",
+    "last_updated": "2026-12-05 16:44:25",
     "flyers": [
         {
             "store": "Aldi",
@@ -134,6 +134,15 @@
             "kategoria": "haztartas",
             "valid_from": "2026-12-03",
             "valid_to": "2026-12-09",
+            "valtozat": null
+        },
+        {
+            "store": "Penny",
+            "title": "Penny reklámújság, jövő hét: 12.10.–12.16.",
+            "url": "https://files.rewe.co.at/PennyIntLeaflet/HU/2026/50/45625/",
+            "kategoria": "haztartas",
+            "valid_from": "2026-12-10",
+            "valid_to": "2026-12-16",
             "valtozat": null
         },
         {
