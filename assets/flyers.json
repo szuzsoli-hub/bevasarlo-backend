@@ -1,5 +1,5 @@
 {
-    "last_updated": "2026-12-07 04:44:56",
+    "last_updated": "2026-12-07 16:45:00",
     "flyers": [
         {
             "store": "Aldi",
@@ -318,11 +318,29 @@
         },
         {
             "store": "Tesco",
+            "title": "Tesco Hipermarket akciós újság, jövő hét: 12.10.–12.16.",
+            "url": "https://www.tesco.hu/akciok/katalogusok/hipermarket/tesco-ujsag-2026-12-10/1",
+            "kategoria": "haztartas",
+            "valid_from": "2026-12-10",
+            "valid_to": "2026-12-16",
+            "valtozat": "Hipermarket"
+        },
+        {
+            "store": "Tesco",
             "title": "Tesco Szupermarket akciós újság, 12.03.–12.09.",
             "url": "https://www.tesco.hu/akciok/katalogusok/szupermarket/tesco-ujsag-2026-12-03/1",
             "kategoria": "haztartas",
             "valid_from": "2026-12-03",
             "valid_to": "2026-12-09",
+            "valtozat": "Szupermarket"
+        },
+        {
+            "store": "Tesco",
+            "title": "Tesco Szupermarket akciós újság, jövő hét: 12.10.–12.16.",
+            "url": "https://www.tesco.hu/akciok/katalogusok/szupermarket/tesco-ujsag-2026-12-10/1",
+            "kategoria": "haztartas",
+            "valid_from": "2026-12-10",
+            "valid_to": "2026-12-16",
             "valtozat": "Szupermarket"
         },
         {
@@ -569,6 +587,19 @@
         },
         {
             "store": "Coop",
+            "title": "Coop Szolnok/Eger és Vidéke (regionális szórólap), jövő hét: 12.10.–12.16.",
+            "url": "https://katalogus.coop.hu/coop-coop-szolnok-szorolap-2026-december-2-het/",
+            "kategoria": "haztartas",
+            "valid_from": "2026-12-10",
+            "valid_to": "2026-12-16",
+            "valtozat": null,
+            "valtozatok": [
+                "Tisza – abc, szuper",
+                "Tisza – Szuper Plusz"
+            ]
+        },
+        {
+            "store": "Coop",
             "title": "Coop Tisza (abc és szuper), 12.03.–12.09.",
             "url": "https://katalogus.coop.hu/coop-tisza-szorolap-2026-december-1-het-abc-szuper/",
             "kategoria": "haztartas",
@@ -677,11 +708,29 @@
         },
         {
             "store": "CBA",
+            "title": "CBA akciós újság, jövő hét: 12.10.–12.16.",
+            "url": "https://www.cba.hu/3d-flip-book/december-10-16/",
+            "kategoria": "haztartas",
+            "valid_from": "2026-12-10",
+            "valid_to": "2026-12-16",
+            "valtozat": null
+        },
+        {
+            "store": "CBA",
             "title": "CBA és Príma havi ajánlat (óriásplakát), 12.05.–12.31.",
             "url": "https://www.cba.hu/aktualis-ajanlataink/?v=CBA-Prima_OP_december",
             "kategoria": "haztartas",
             "valid_from": "2026-12-05",
             "valid_to": "2026-12-31",
+            "valtozat": null
+        },
+        {
+            "store": "CBA Príma",
+            "title": "Príma akciós újság, jövő hét: 12.10.–12.16.",
+            "url": "https://www.prima.hu/3d-flip-book/december-10-16/",
+            "kategoria": "haztartas",
+            "valid_from": "2026-12-10",
+            "valid_to": "2026-12-16",
             "valtozat": null
         },
         {
