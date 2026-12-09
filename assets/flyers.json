@@ -1,5 +1,5 @@
 {
-    "last_updated": "2026-12-07 16:45:00",
+    "last_updated": "2026-12-09 04:45:02",
     "flyers": [
         {
             "store": "Aldi",
@@ -771,29 +771,29 @@
         },
         {
             "store": "Privát",
-            "title": "Privát akciós újság, 12.03.–12.09.",
-            "url": "https://drive.google.com/file/d/1SFmc1siflNro5quKd-SZPOhHQ9ylmLDH/view?usp=sharing&v=p_20261203_20261209_page-0001",
+            "title": "Privát akciós újság, jövő hét: 12.10.–12.16.",
+            "url": "https://drive.google.com/file/d/1pwnxk8R0hDf9BkOCeSsJqNxB9KrldupQ/view?usp=sharing&v=p_20261210_20261216_page-0001",
             "kategoria": "haztartas",
-            "valid_from": "2026-12-03",
-            "valid_to": "2026-12-09",
+            "valid_from": "2026-12-10",
+            "valid_to": "2026-12-16",
             "valtozat": "PRIVÁT"
         },
         {
             "store": "Privát",
-            "title": "Privát Déli vármegyék akciós újság, 12.03.–12.09.",
-            "url": "https://drive.google.com/file/d/1GRppxh9EsRyiBanesRVPEln1nRLhMcyP/view?usp=sharing&v=Privat-hansa-lanc_47_page-0001",
+            "title": "Privát Déli vármegyék akciós újság, jövő hét: 12.10.–12.16.",
+            "url": "https://drive.google.com/file/d/1dC4E0gjhIqlBynNGXJ5OsGnjBIjz_dda/view?usp=sharing&v=ph_20261210_20261216_page-0001",
             "kategoria": "haztartas",
-            "valid_from": "2026-12-03",
-            "valid_to": "2026-12-09",
+            "valid_from": "2026-12-10",
+            "valid_to": "2026-12-16",
             "valtozat": "DÉLI VÁRMEGYÉK"
         },
         {
             "store": "Privát",
-            "title": "Privát MAX akciós újság, 12.03.–12.09.",
-            "url": "https://drive.google.com/file/d/1o9vVOXuA_aqS_2aJ9PYkT3a9NyiYZmFy/view?usp=sharing&v=pm_20261203_20261209_compressed_page-0001",
+            "title": "Privát MAX akciós újság, jövő hét: 12.10.–12.16.",
+            "url": "https://drive.google.com/file/d/1tngho8myB-rFZEI4BLCW479DIMws0J9W/view?usp=sharing&v=Privat-MAx_48_page-0001",
             "kategoria": "haztartas",
-            "valid_from": "2026-12-03",
-            "valid_to": "2026-12-09",
+            "valid_from": "2026-12-10",
+            "valid_to": "2026-12-16",
             "valtozat": "PRIVÁT MAX"
         }
     ]
