@@ -1,5 +1,5 @@
 {
-    "last_updated": "2026-12-10 10:44:46",
+    "last_updated": "2026-12-10 13:11:50",
     "flyers": [
         {
             "store": "Aldi",
@@ -267,6 +267,15 @@
             "title": "Auchan Miskolc (megújult áruház), 12.10.–12.16.",
             "url": "https://reklamujsag.auchan.hu/online-katalogusok/2026/tr50/2026-12-10-12-16-heti-hipermarket-ajanlataink-miskolc/",
             "kategoria": "haztartas",
+            "valid_from": "2026-12-10",
+            "valid_to": "2026-12-16",
+            "valtozat": "Hipermarket"
+        },
+        {
+            "store": "Auchan",
+            "title": "Auchan karácsonyi ajándék katalógus, 12.10.–12.16.",
+            "url": "https://reklamujsag.auchan.hu/online-katalogusok/2026/s50/2026-12-10-16-karacsonyi-ajandek-katalogus/",
+            "kategoria": "egyeb",
             "valid_from": "2026-12-10",
             "valid_to": "2026-12-16",
             "valtozat": "Hipermarket"
