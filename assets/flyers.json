@@ -1,5 +1,5 @@
 {
-    "last_updated": "2026-12-10 17:40:59",
+    "last_updated": "2026-12-11 13:43:58",
     "flyers": [
         {
             "store": "Aldi",
@@ -129,6 +129,15 @@
         },
         {
             "store": "Spar",
+            "title": "SPAR szórólap, jövő hét: 12.17.–12.28.",
+            "url": "https://www.spar.hu/ajanlatok/spar/261217-1-spar-szorolap-p",
+            "kategoria": "haztartas",
+            "valid_from": "2026-12-17",
+            "valid_to": "2026-12-28",
+            "valtozat": "SPAR"
+        },
+        {
+            "store": "Spar",
             "title": "INTERSPAR szórólap, 12.10.–12.16.",
             "url": "https://www.spar.hu/ajanlatok/interspar/261210-2-interspar-szorolap",
             "kategoria": "haztartas",
@@ -138,11 +147,29 @@
         },
         {
             "store": "Spar",
+            "title": "INTERSPAR szórólap, jövő hét: 12.17.–12.28.",
+            "url": "https://www.spar.hu/ajanlatok/interspar/261217-2-interspar-szorolap-p",
+            "kategoria": "haztartas",
+            "valid_from": "2026-12-17",
+            "valid_to": "2026-12-28",
+            "valtozat": "INTERSPAR"
+        },
+        {
+            "store": "Spar",
             "title": "SPAR market és City SPAR szórólap, 12.10.–12.16.",
             "url": "https://www.spar.hu/ajanlatok/spar-market/261210-3-spar-market-city-spar",
             "kategoria": "haztartas",
             "valid_from": "2026-12-10",
             "valid_to": "2026-12-16",
+            "valtozat": "SPAR market"
+        },
+        {
+            "store": "Spar",
+            "title": "SPAR market és City SPAR szórólap, jövő hét: 12.17.–12.28.",
+            "url": "https://www.spar.hu/ajanlatok/spar-market/261217-3-spar-market-city-spar",
+            "kategoria": "haztartas",
+            "valid_from": "2026-12-17",
+            "valid_to": "2026-12-28",
             "valtozat": "SPAR market"
         },
         {
@@ -179,6 +206,15 @@
             "kategoria": "haztartas",
             "valid_from": "2026-12-10",
             "valid_to": "2026-12-16",
+            "valtozat": "SPAR market"
+        },
+        {
+            "store": "Spar",
+            "title": "SPAR market Budapest XXI., Kossuth u. – megújult üzlet, jövő hét: 12.17.–12.28.",
+            "url": "https://www.spar.hu/ajanlatok/spar-market/261217-4-spar-market-bp-xxi-kossuth-utca-szorolap",
+            "kategoria": "haztartas",
+            "valid_from": "2026-12-17",
+            "valid_to": "2026-12-28",
             "valtozat": "SPAR market"
         },
         {
