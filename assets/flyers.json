@@ -1,5 +1,5 @@
 {
-    "last_updated": "2026-12-11 13:43:58",
+    "last_updated": "2026-12-11 15:41:06",
     "flyers": [
         {
             "store": "Aldi",
@@ -323,6 +323,15 @@
             "kategoria": "egyeb",
             "valid_from": "2026-12-10",
             "valid_to": "2026-12-16",
+            "valtozat": "Hipermarket"
+        },
+        {
+            "store": "Auchan",
+            "title": "Auchan karácsonyi elektronikai ajánlataink, 12.10.–12.23.",
+            "url": "https://reklamujsag.auchan.hu/online-katalogusok/2026/s50/2026-12-10-12-23-karacsonyi-elektronikai-ajanlataink/",
+            "kategoria": "egyeb",
+            "valid_from": "2026-12-10",
+            "valid_to": "2026-12-23",
             "valtozat": "Hipermarket"
         },
         {
