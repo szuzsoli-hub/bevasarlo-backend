@@ -1,5 +1,5 @@
 {
-    "last_updated": "2026-12-11 15:41:06",
+    "last_updated": "2026-12-12 04:44:57",
     "flyers": [
         {
             "store": "Aldi",
@@ -12,11 +12,11 @@
         },
         {
             "store": "Aldi",
-            "title": "ALDI Középső sor, 12.03.-tól",
-            "url": "https://szorolap.aldi.hu/aldi_kozepso_sor_2026_kw49",
-            "kategoria": "egyeb",
-            "valid_from": "2026-12-03",
-            "valid_to": null,
+            "title": "ALDI akciós újság, jövő hét: 12.17.–12.23.",
+            "url": "https://szorolap.aldi.hu/aldi_online_akcios_ujsag_2026_kw51",
+            "kategoria": "haztartas",
+            "valid_from": "2026-12-17",
+            "valid_to": "2026-12-23",
             "valtozat": null
         },
         {
@@ -29,12 +29,30 @@
             "valtozat": null
         },
         {
+            "store": "Aldi",
+            "title": "ALDI Középső sor, jövő hét: 12.17.-tól",
+            "url": "https://szorolap.aldi.hu/aldi_kozepso_sor_2026_kw51",
+            "kategoria": "egyeb",
+            "valid_from": "2026-12-17",
+            "valid_to": null,
+            "valtozat": null
+        },
+        {
             "store": "Lidl",
             "title": "Lidl akciós újság, 12.10.–12.16.",
             "url": "https://www.lidl.hu/l/hu/ujsag/akcios-ujsag-50-het-2026/ar/0?lf=HHZ",
             "kategoria": "haztartas",
             "valid_from": "2026-12-10",
             "valid_to": "2026-12-16",
+            "valtozat": null
+        },
+        {
+            "store": "Lidl",
+            "title": "Lidl akciós újság, jövő hét: 12.17.–12.23.",
+            "url": "https://www.lidl.hu/l/hu/ujsag/akcios-ujsag-51-het-2026/ar/0?lf=HHZ",
+            "kategoria": "haztartas",
+            "valid_from": "2026-12-17",
+            "valid_to": "2026-12-23",
             "valtozat": null
         },
         {
@@ -84,11 +102,29 @@
         },
         {
             "store": "Lidl",
+            "title": "Lidl regionális akciók – Debrecen, jövő hét: 12.17.–12.20.",
+            "url": "https://www.lidl.hu/l/hu/ujsag/regionalis-akciok-debrecen-gizella-utca-51het/ar/0?lf=HHZ",
+            "kategoria": "haztartas",
+            "valid_from": "2026-12-17",
+            "valid_to": "2026-12-20",
+            "valtozat": null
+        },
+        {
+            "store": "Lidl",
             "title": "Lidl nonfood kínálat, 12.10.–12.16.",
             "url": "https://www.lidl.hu/l/hu/ujsag/akcios-ujsag-nonfood-50-het-2026/ar/0?lf=HHZ",
             "kategoria": "egyeb",
             "valid_from": "2026-12-10",
             "valid_to": "2026-12-16",
+            "valtozat": null
+        },
+        {
+            "store": "Lidl",
+            "title": "Lidl nonfood kínálat, jövő hét: 12.17.–12.23.",
+            "url": "https://www.lidl.hu/l/hu/ujsag/akcios-ujsag-nonfood-51-het-2026/ar/0?lf=HHZ",
+            "kategoria": "egyeb",
+            "valid_from": "2026-12-17",
+            "valid_to": "2026-12-23",
             "valtozat": null
         },
         {
