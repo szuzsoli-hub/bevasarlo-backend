@@ -1,5 +1,5 @@
 {
-    "last_updated": "2026-12-12 05:41:05",
+    "last_updated": "2026-12-14 04:44:05",
     "flyers": [
         {
             "store": "Aldi",
@@ -80,24 +80,6 @@
             "kategoria": "haztartas",
             "valid_from": "2026-10-22",
             "valid_to": "2026-12-18",
-            "valtozat": null
-        },
-        {
-            "store": "Lidl",
-            "title": "Lidl regionális akciók – Balatonfűzfő, 12.10.–12.13.",
-            "url": "https://www.lidl.hu/l/hu/ujsag/regionalis-akciok-balatonfuzfo-vizmu-utca-50het/ar/0?lf=HHZ",
-            "kategoria": "haztartas",
-            "valid_from": "2026-12-10",
-            "valid_to": "2026-12-13",
-            "valtozat": null
-        },
-        {
-            "store": "Lidl",
-            "title": "Lidl regionális akciók – Debrecen, 12.10.–12.13.",
-            "url": "https://www.lidl.hu/l/hu/ujsag/regionalis-nyito-akciok-debrecen-50het/ar/0?lf=HHZ",
-            "kategoria": "haztartas",
-            "valid_from": "2026-12-10",
-            "valid_to": "2026-12-13",
             "valtozat": null
         },
         {
@@ -493,6 +475,34 @@
         },
         {
             "store": "Coop",
+            "title": "Coop Alföld (abc és szuper), jövő hét: 12.17.–12.31.",
+            "url": "https://katalogus.coop.hu/coop-alfold-szorolap-2026-december-3-4-het/",
+            "kategoria": "haztartas",
+            "valid_from": "2026-12-17",
+            "valid_to": "2026-12-31",
+            "valtozat": null,
+            "valtozatok": [
+                "Alföld – abc, szuper",
+                "Alföld – Szuper Plusz",
+                "Hunor – abc, szuper"
+            ]
+        },
+        {
+            "store": "Coop",
+            "title": "Coop Észak-Kelet, jövő hét: 12.17.–12.27.",
+            "url": "https://katalogus.coop.hu/coop-eszak-kelet-szorolap-2026-december-3-het/",
+            "kategoria": "haztartas",
+            "valid_from": "2026-12-17",
+            "valid_to": "2026-12-27",
+            "valtozat": null,
+            "valtozatok": [
+                "Észak-Kelet – abc, szuper",
+                "Észak-Kelet – Szuper Plusz",
+                "Észak-Kelet – mini"
+            ]
+        },
+        {
+            "store": "Coop",
             "title": "Coop Észak-Kelet (abc és szuper), 12.10.–12.16.",
             "url": "https://katalogus.coop.hu/coop-eszak-kelet-szorolap-2026-december-2-het-abc-szuper/",
             "kategoria": "haztartas",
@@ -501,6 +511,44 @@
             "valtozat": null,
             "valtozatok": [
                 "Észak-Kelet – abc, szuper"
+            ]
+        },
+        {
+            "store": "Coop",
+            "title": "Coop Hétforrás (abc és szuper), jövő hét: 12.17.–12.31.",
+            "url": "https://katalogus.coop.hu/coop-hetforras-szorolap-2026-december-3-4-het/",
+            "kategoria": "haztartas",
+            "valid_from": "2026-12-17",
+            "valid_to": "2026-12-31",
+            "valtozat": null,
+            "valtozatok": [
+                "Hétforrás – abc, szuper"
+            ]
+        },
+        {
+            "store": "Coop",
+            "title": "Coop Mecsek (mini abc szuper), jövő hét: 12.17.–12.31.",
+            "url": "https://katalogus.coop.hu/coop-mecsek-szorolap-2026-december-3-4-het/",
+            "kategoria": "haztartas",
+            "valid_from": "2026-12-17",
+            "valid_to": "2026-12-31",
+            "valtozat": null,
+            "valtozatok": [
+                "Mecsek – abc, szuper",
+                "Mecsek – mini"
+            ]
+        },
+        {
+            "store": "Coop",
+            "title": "Coop Nyírzem (mini abc szuper), jövő hét: 12.17.–12.31.",
+            "url": "https://katalogus.coop.hu/coop-nyirzem-szorolap-2026-december-3-4-het/",
+            "kategoria": "haztartas",
+            "valid_from": "2026-12-17",
+            "valid_to": "2026-12-31",
+            "valtozat": null,
+            "valtozatok": [
+                "Nyírzem/Szabolcs – abc, szuper",
+                "Nyírzem/Szabolcs – mini"
             ]
         },
         {
@@ -538,6 +586,18 @@
             "kategoria": "haztartas",
             "valid_from": "2026-12-10",
             "valid_to": "2026-12-16",
+            "valtozat": null,
+            "valtozatok": [
+                "Tisza – abc, szuper"
+            ]
+        },
+        {
+            "store": "Coop",
+            "title": "Coop Tisza (abc és szuper), jövő hét: 12.17.–12.27.",
+            "url": "https://katalogus.coop.hu/coop-tisza-szorolap-2026-december-3-het-abc-szuper/",
+            "kategoria": "haztartas",
+            "valid_from": "2026-12-17",
+            "valid_to": "2026-12-27",
             "valtozat": null,
             "valtozatok": [
                 "Tisza – abc, szuper"
@@ -586,6 +646,18 @@
             "kategoria": "haztartas",
             "valid_from": "2026-12-10",
             "valid_to": "2026-12-16",
+            "valtozat": null,
+            "valtozatok": [
+                "Tisza – Szuper Plusz"
+            ]
+        },
+        {
+            "store": "Coop",
+            "title": "Coop Tisza Szuper Plusz, jövő hét: 12.17.–12.27.",
+            "url": "https://katalogus.coop.hu/coop-tisza-szorolap-2026-december-3-het-szuper-plusz/",
+            "kategoria": "haztartas",
+            "valid_from": "2026-12-17",
+            "valid_to": "2026-12-27",
             "valtozat": null,
             "valtozatok": [
                 "Tisza – Szuper Plusz"
