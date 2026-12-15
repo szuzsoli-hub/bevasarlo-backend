@@ -1,5 +1,5 @@
 {
-    "last_updated": "2026-12-14 17:14:23",
+    "last_updated": "2026-12-15 17:14:11",
     "flyers": [
         {
             "store": "Aldi",
@@ -764,29 +764,29 @@
         },
         {
             "store": "Privát",
-            "title": "Privát akciós újság, 12.10.–12.16.",
-            "url": "https://drive.google.com/file/d/1pwnxk8R0hDf9BkOCeSsJqNxB9KrldupQ/view?usp=sharing&v=p_20261210_20261216_page-0001",
+            "title": "Privát akciós újság, jövő hét: 12.17.–12.31.",
+            "url": "https://drive.google.com/file/d/16BXdgmoB2nDGbhZI04t5MEaYDXlAC1QW/view?usp=sharing&v=Kepernyofoto-2026-12-15-14_30_46",
             "kategoria": "haztartas",
-            "valid_from": "2026-12-10",
-            "valid_to": "2026-12-16",
+            "valid_from": "2026-12-17",
+            "valid_to": "2026-12-31",
             "valtozat": "PRIVÁT"
         },
         {
             "store": "Privát",
-            "title": "Privát Déli vármegyék akciós újság, 12.10.–12.16.",
-            "url": "https://drive.google.com/file/d/1dC4E0gjhIqlBynNGXJ5OsGnjBIjz_dda/view?usp=sharing&v=ph_20261210_20261216_page-0001",
+            "title": "Privát Déli vármegyék akciós újság, jövő hét: 12.17.–12.31.",
+            "url": "https://drive.google.com/file/d/1d3NK7_Se3BShWE83xQ5gbqECzuemWVoZ/view?usp=sharing&v=Kepernyofoto-2026-12-15-14_31_51-1",
             "kategoria": "haztartas",
-            "valid_from": "2026-12-10",
-            "valid_to": "2026-12-16",
+            "valid_from": "2026-12-17",
+            "valid_to": "2026-12-31",
             "valtozat": "DÉLI VÁRMEGYÉK"
         },
         {
             "store": "Privát",
-            "title": "Privát MAX akciós újság, 12.10.–12.16.",
-            "url": "https://drive.google.com/file/d/1tngho8myB-rFZEI4BLCW479DIMws0J9W/view?usp=sharing&v=Privat-MAx_48_page-0001",
+            "title": "Privát MAX akciós újság, jövő hét: 12.17.–12.31.",
+            "url": "https://drive.google.com/file/d/1vCERkNPasv0FkL22Dw12-m1Z6p-G4lk1/view?usp=sharing&v=Kepernyofoto-2026-12-15-14_29_37",
             "kategoria": "haztartas",
-            "valid_from": "2026-12-10",
-            "valid_to": "2026-12-16",
+            "valid_from": "2026-12-17",
+            "valid_to": "2026-12-31",
             "valtozat": "PRIVÁT MAX"
         }
     ]
