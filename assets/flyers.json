@@ -1,5 +1,5 @@
 {
-    "last_updated": "2026-12-15 17:14:11",
+    "last_updated": "2026-12-16 15:40:48",
     "flyers": [
         {
             "store": "Aldi",
@@ -324,15 +324,6 @@
             "valid_from": "2026-12-10",
             "valid_to": "2026-12-16",
             "valtozat": "Szupermarket"
-        },
-        {
-            "store": "Auchan",
-            "title": "Auchan Bor ajánlataink, 12.10.–12.16.",
-            "url": "https://reklamujsag.auchan.hu/online-katalogusok/2026/s50/2026-12-10-12-16-bor-ajanlataink/",
-            "kategoria": "haztartas",
-            "valid_from": "2026-12-10",
-            "valid_to": "2026-12-16",
-            "valtozat": "Hipermarket"
         },
         {
             "store": "Auchan",
@@ -746,11 +737,11 @@
         },
         {
             "store": "Príma Szeged",
-            "title": "Príma Szeged (Príma 5, Nova, Cédrus, Mórahalom), 12.10.–12.16.",
-            "url": "https://issuu.com/dataedgekft/docs/prima_47_het_205x293mm_scpaper?v=261209130047",
+            "title": "Príma Szeged (Príma 5, Nova, Cédrus, Mórahalom), jövő hét: 12.17.–12.31.",
+            "url": "https://issuu.com/dataedgekft/docs/prima_47_het_205x293mm_scpaper?v=261216114836",
             "kategoria": "haztartas",
-            "valid_from": "2026-12-10",
-            "valid_to": "2026-12-16",
+            "valid_from": "2026-12-17",
+            "valid_to": "2026-12-31",
             "valtozat": null
         },
         {
