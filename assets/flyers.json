@@ -1,18 +1,9 @@
 {
-    "last_updated": "2026-12-16 15:40:48",
+    "last_updated": "2026-12-17 04:44:18",
     "flyers": [
         {
             "store": "Aldi",
-            "title": "ALDI akciós újság, 12.10.–12.16.",
-            "url": "https://szorolap.aldi.hu/aldi_online_akcios_ujsag_2026_kw50",
-            "kategoria": "haztartas",
-            "valid_from": "2026-12-10",
-            "valid_to": "2026-12-16",
-            "valtozat": null
-        },
-        {
-            "store": "Aldi",
-            "title": "ALDI akciós újság, jövő hét: 12.17.–12.23.",
+            "title": "ALDI akciós újság, 12.17.–12.23.",
             "url": "https://szorolap.aldi.hu/aldi_online_akcios_ujsag_2026_kw51",
             "kategoria": "haztartas",
             "valid_from": "2026-12-17",
@@ -30,7 +21,7 @@
         },
         {
             "store": "Aldi",
-            "title": "ALDI Középső sor, jövő hét: 12.17.-tól",
+            "title": "ALDI Középső sor, 12.17.-tól",
             "url": "https://szorolap.aldi.hu/aldi_kozepso_sor_2026_kw51",
             "kategoria": "egyeb",
             "valid_from": "2026-12-17",
@@ -39,16 +30,7 @@
         },
         {
             "store": "Lidl",
-            "title": "Lidl akciós újság, 12.10.–12.16.",
-            "url": "https://www.lidl.hu/l/hu/ujsag/akcios-ujsag-50-het-2026/ar/0?lf=HHZ",
-            "kategoria": "haztartas",
-            "valid_from": "2026-12-10",
-            "valid_to": "2026-12-16",
-            "valtozat": null
-        },
-        {
-            "store": "Lidl",
-            "title": "Lidl akciós újság, jövő hét: 12.17.–12.23.",
+            "title": "Lidl akciós újság, 12.17.–12.23.",
             "url": "https://www.lidl.hu/l/hu/ujsag/akcios-ujsag-51-het-2026/ar/0?lf=HHZ",
             "kategoria": "haztartas",
             "valid_from": "2026-12-17",
@@ -84,7 +66,7 @@
         },
         {
             "store": "Lidl",
-            "title": "Lidl regionális akciók – Debrecen, jövő hét: 12.17.–12.20.",
+            "title": "Lidl regionális akciók – Debrecen, 12.17.–12.20.",
             "url": "https://www.lidl.hu/l/hu/ujsag/regionalis-akciok-debrecen-gizella-utca-51het/ar/0?lf=HHZ",
             "kategoria": "haztartas",
             "valid_from": "2026-12-17",
@@ -93,16 +75,7 @@
         },
         {
             "store": "Lidl",
-            "title": "Lidl nonfood kínálat, 12.10.–12.16.",
-            "url": "https://www.lidl.hu/l/hu/ujsag/akcios-ujsag-nonfood-50-het-2026/ar/0?lf=HHZ",
-            "kategoria": "egyeb",
-            "valid_from": "2026-12-10",
-            "valid_to": "2026-12-16",
-            "valtozat": null
-        },
-        {
-            "store": "Lidl",
-            "title": "Lidl nonfood kínálat, jövő hét: 12.17.–12.23.",
+            "title": "Lidl nonfood kínálat, 12.17.–12.23.",
             "url": "https://www.lidl.hu/l/hu/ujsag/akcios-ujsag-nonfood-51-het-2026/ar/0?lf=HHZ",
             "kategoria": "egyeb",
             "valid_from": "2026-12-17",
@@ -120,16 +93,7 @@
         },
         {
             "store": "Penny",
-            "title": "Penny reklámújság, 12.10.–12.16.",
-            "url": "https://files.rewe.co.at/PennyIntLeaflet/HU/2026/50/45625/",
-            "kategoria": "haztartas",
-            "valid_from": "2026-12-10",
-            "valid_to": "2026-12-16",
-            "valtozat": null
-        },
-        {
-            "store": "Penny",
-            "title": "Penny reklámújság, jövő hét: 12.17.–12.27.",
+            "title": "Penny reklámújság, 12.17.–12.27.",
             "url": "https://files.rewe.co.at/PennyIntLeaflet/HU/202651184233/",
             "kategoria": "haztartas",
             "valid_from": "2026-12-17",
@@ -147,17 +111,8 @@
         },
         {
             "store": "Spar",
-            "title": "SPAR szórólap, 12.10.–12.16.",
-            "url": "https://www.spar.hu/ajanlatok/spar/261210-1-spar-szorolap",
-            "kategoria": "haztartas",
-            "valid_from": "2026-12-10",
-            "valid_to": "2026-12-16",
-            "valtozat": "SPAR"
-        },
-        {
-            "store": "Spar",
-            "title": "SPAR szórólap, jövő hét: 12.17.–12.28.",
-            "url": "https://www.spar.hu/ajanlatok/spar/261217-1-spar-szorolap-p",
+            "title": "SPAR szórólap, 12.17.–12.28.",
+            "url": "https://www.spar.hu/ajanlatok/spar/261217-1-spar-szorolap",
             "kategoria": "haztartas",
             "valid_from": "2026-12-17",
             "valid_to": "2026-12-28",
@@ -165,17 +120,8 @@
         },
         {
             "store": "Spar",
-            "title": "INTERSPAR szórólap, 12.10.–12.16.",
-            "url": "https://www.spar.hu/ajanlatok/interspar/261210-2-interspar-szorolap",
-            "kategoria": "haztartas",
-            "valid_from": "2026-12-10",
-            "valid_to": "2026-12-16",
-            "valtozat": "INTERSPAR"
-        },
-        {
-            "store": "Spar",
-            "title": "INTERSPAR szórólap, jövő hét: 12.17.–12.28.",
-            "url": "https://www.spar.hu/ajanlatok/interspar/261217-2-interspar-szorolap-p",
+            "title": "INTERSPAR szórólap, 12.17.–12.28.",
+            "url": "https://www.spar.hu/ajanlatok/interspar/261217-2-interspar-szorolap",
             "kategoria": "haztartas",
             "valid_from": "2026-12-17",
             "valid_to": "2026-12-28",
@@ -183,16 +129,7 @@
         },
         {
             "store": "Spar",
-            "title": "SPAR market és City SPAR szórólap, 12.10.–12.16.",
-            "url": "https://www.spar.hu/ajanlatok/spar-market/261210-3-spar-market-city-spar",
-            "kategoria": "haztartas",
-            "valid_from": "2026-12-10",
-            "valid_to": "2026-12-16",
-            "valtozat": "SPAR market"
-        },
-        {
-            "store": "Spar",
-            "title": "SPAR market és City SPAR szórólap, jövő hét: 12.17.–12.28.",
+            "title": "SPAR market és City SPAR szórólap, 12.17.–12.28.",
             "url": "https://www.spar.hu/ajanlatok/spar-market/261217-3-spar-market-city-spar",
             "kategoria": "haztartas",
             "valid_from": "2026-12-17",
@@ -228,29 +165,11 @@
         },
         {
             "store": "Spar",
-            "title": "City SPAR Budapest, Fehérvári út – üzletmegújulás, 12.10.–12.16.",
-            "url": "https://www.spar.hu/ajanlatok/spar-market/261210-4-city-spar-bp-fehervari-ut-uzlet-megujulas",
-            "kategoria": "haztartas",
-            "valid_from": "2026-12-10",
-            "valid_to": "2026-12-16",
-            "valtozat": "SPAR market"
-        },
-        {
-            "store": "Spar",
-            "title": "SPAR market Budapest XXI., Kossuth u. – megújult üzlet, jövő hét: 12.17.–12.28.",
+            "title": "SPAR market Budapest XXI., Kossuth u. – megújult üzlet, 12.17.–12.28.",
             "url": "https://www.spar.hu/ajanlatok/spar-market/261217-4-spar-market-bp-xxi-kossuth-utca-szorolap",
             "kategoria": "haztartas",
             "valid_from": "2026-12-17",
             "valid_to": "2026-12-28",
-            "valtozat": "SPAR market"
-        },
-        {
-            "store": "Spar",
-            "title": "SPAR market Nagykapornak, Zalalövő szórólap, 12.10.–12.16.",
-            "url": "https://www.spar.hu/ajanlatok/spar-market/261210-5-spar-market-nagykapornak-zalalovo-szorolap",
-            "kategoria": "haztartas",
-            "valid_from": "2026-12-10",
-            "valid_to": "2026-12-16",
             "valtozat": "SPAR market"
         },
         {
@@ -264,16 +183,7 @@
         },
         {
             "store": "Tesco",
-            "title": "Tesco Hipermarket akciós újság, 12.10.–12.16.",
-            "url": "https://www.tesco.hu/akciok/katalogusok/hipermarket/tesco-ujsag-2026-12-10/1",
-            "kategoria": "haztartas",
-            "valid_from": "2026-12-10",
-            "valid_to": "2026-12-16",
-            "valtozat": "Hipermarket"
-        },
-        {
-            "store": "Tesco",
-            "title": "Tesco Hipermarket akciós újság, jövő hét: 12.17.–12.24.",
+            "title": "Tesco Hipermarket akciós újság, 12.17.–12.24.",
             "url": "https://www.tesco.hu/akciok/katalogusok/hipermarket/tesco-ujsag-2026-12-17/1",
             "kategoria": "haztartas",
             "valid_from": "2026-12-17",
@@ -282,16 +192,7 @@
         },
         {
             "store": "Tesco",
-            "title": "Tesco Szupermarket akciós újság, 12.10.–12.16.",
-            "url": "https://www.tesco.hu/akciok/katalogusok/szupermarket/tesco-ujsag-2026-12-10/1",
-            "kategoria": "haztartas",
-            "valid_from": "2026-12-10",
-            "valid_to": "2026-12-16",
-            "valtozat": "Szupermarket"
-        },
-        {
-            "store": "Tesco",
-            "title": "Tesco Szupermarket akciós újság, jövő hét: 12.17.–12.24.",
+            "title": "Tesco Szupermarket akciós újság, 12.17.–12.24.",
             "url": "https://www.tesco.hu/akciok/katalogusok/szupermarket/tesco-ujsag-2026-12-17/1",
             "kategoria": "haztartas",
             "valid_from": "2026-12-17",
@@ -309,20 +210,20 @@
         },
         {
             "store": "Auchan",
-            "title": "Auchan heti Hipermarket ajánlataink, 12.10.–12.16.",
-            "url": "https://reklamujsag.auchan.hu/online-katalogusok/2026/tr50/2026-12-10-12-16-heti-hipermarket-ajanlataink/",
+            "title": "Auchan heti Hipermarket ajánlataink, 12.17.–12.23.",
+            "url": "https://reklamujsag.auchan.hu/online-katalogusok/2026/tr51/2026-12-17-12-23-heti-hipermarket-ajanlataink/",
             "kategoria": "haztartas",
-            "valid_from": "2026-12-10",
-            "valid_to": "2026-12-16",
+            "valid_from": "2026-12-17",
+            "valid_to": "2026-12-23",
             "valtozat": "Hipermarket"
         },
         {
             "store": "Auchan",
-            "title": "Auchan heti Szupermarket ajánlataink, 12.10.–12.16.",
-            "url": "https://reklamujsag.auchan.hu/online-katalogusok/2026/tr50/2026-12-10-12-16-heti-szupermarket-ajanlataink/",
+            "title": "Auchan heti Szupermarket ajánlataink, 12.17.–12.23.",
+            "url": "https://reklamujsag.auchan.hu/online-katalogusok/2026/tr51/2026-12-17-12-23-heti-szupermarket-ajanlataink/",
             "kategoria": "haztartas",
-            "valid_from": "2026-12-10",
-            "valid_to": "2026-12-16",
+            "valid_from": "2026-12-17",
+            "valid_to": "2026-12-23",
             "valtozat": "Szupermarket"
         },
         {
@@ -345,20 +246,11 @@
         },
         {
             "store": "Auchan",
-            "title": "Auchan Miskolc (megújult áruház), 12.10.–12.16.",
-            "url": "https://reklamujsag.auchan.hu/online-katalogusok/2026/tr50/2026-12-10-12-16-heti-hipermarket-ajanlataink-miskolc/",
+            "title": "Auchan újévi ajánlataink, 12.17.–12.30.",
+            "url": "https://reklamujsag.auchan.hu/online-katalogusok/2026/tr51/2026-12-17-12-30-ujevi-ajanlataink/",
             "kategoria": "haztartas",
-            "valid_from": "2026-12-10",
-            "valid_to": "2026-12-16",
-            "valtozat": "Hipermarket"
-        },
-        {
-            "store": "Auchan",
-            "title": "Auchan karácsonyi ajándék katalógus, 12.10.–12.16.",
-            "url": "https://reklamujsag.auchan.hu/online-katalogusok/2026/s50/2026-12-10-16-karacsonyi-ajandek-katalogus/",
-            "kategoria": "egyeb",
-            "valid_from": "2026-12-10",
-            "valid_to": "2026-12-16",
+            "valid_from": "2026-12-17",
+            "valid_to": "2026-12-30",
             "valtozat": "Hipermarket"
         },
         {
@@ -368,15 +260,6 @@
             "kategoria": "egyeb",
             "valid_from": "2026-12-10",
             "valid_to": "2026-12-23",
-            "valtozat": "Hipermarket"
-        },
-        {
-            "store": "Auchan",
-            "title": "Auchan Karácsonyi játék ajánlataink, 12.10.–12.16.",
-            "url": "https://reklamujsag.auchan.hu/online-katalogusok/2026/tr50/2026-12-10-16-hipermarket-karacsonyi-jatekok/",
-            "kategoria": "egyeb",
-            "valid_from": "2026-12-10",
-            "valid_to": "2026-12-16",
             "valtozat": "Hipermarket"
         },
         {
@@ -471,20 +354,7 @@
         },
         {
             "store": "Coop",
-            "title": "Coop Alföld (abc és szuper), 12.10.–12.16.",
-            "url": "https://katalogus.coop.hu/coop-alfold-szorolap-2026-december-2-het-abc-szuper/",
-            "kategoria": "haztartas",
-            "valid_from": "2026-12-10",
-            "valid_to": "2026-12-16",
-            "valtozat": null,
-            "valtozatok": [
-                "Alföld – abc, szuper",
-                "Hunor – abc, szuper"
-            ]
-        },
-        {
-            "store": "Coop",
-            "title": "Coop Alföld (abc és szuper), jövő hét: 12.17.–12.31.",
+            "title": "Coop Alföld (abc és szuper), 12.17.–12.31.",
             "url": "https://katalogus.coop.hu/coop-alfold-szorolap-2026-december-3-4-het/",
             "kategoria": "haztartas",
             "valid_from": "2026-12-17",
@@ -498,7 +368,7 @@
         },
         {
             "store": "Coop",
-            "title": "Coop Észak-Kelet, jövő hét: 12.17.–12.27.",
+            "title": "Coop Észak-Kelet, 12.17.–12.27.",
             "url": "https://katalogus.coop.hu/coop-eszak-kelet-szorolap-2026-december-3-het/",
             "kategoria": "haztartas",
             "valid_from": "2026-12-17",
@@ -512,19 +382,7 @@
         },
         {
             "store": "Coop",
-            "title": "Coop Észak-Kelet (abc és szuper), 12.10.–12.16.",
-            "url": "https://katalogus.coop.hu/coop-eszak-kelet-szorolap-2026-december-2-het-abc-szuper/",
-            "kategoria": "haztartas",
-            "valid_from": "2026-12-10",
-            "valid_to": "2026-12-16",
-            "valtozat": null,
-            "valtozatok": [
-                "Észak-Kelet – abc, szuper"
-            ]
-        },
-        {
-            "store": "Coop",
-            "title": "Coop Hétforrás (abc és szuper), jövő hét: 12.17.–12.31.",
+            "title": "Coop Hétforrás (abc és szuper), 12.17.–12.31.",
             "url": "https://katalogus.coop.hu/coop-hetforras-szorolap-2026-december-3-4-het/",
             "kategoria": "haztartas",
             "valid_from": "2026-12-17",
@@ -536,7 +394,7 @@
         },
         {
             "store": "Coop",
-            "title": "Coop Mecsek (mini abc szuper), jövő hét: 12.17.–12.31.",
+            "title": "Coop Mecsek (mini abc szuper), 12.17.–12.31.",
             "url": "https://katalogus.coop.hu/coop-mecsek-szorolap-2026-december-3-4-het/",
             "kategoria": "haztartas",
             "valid_from": "2026-12-17",
@@ -549,7 +407,7 @@
         },
         {
             "store": "Coop",
-            "title": "Coop Nyírzem (mini abc szuper), jövő hét: 12.17.–12.31.",
+            "title": "Coop Nyírzem (mini abc szuper), 12.17.–12.31.",
             "url": "https://katalogus.coop.hu/coop-nyirzem-szorolap-2026-december-3-4-het/",
             "kategoria": "haztartas",
             "valid_from": "2026-12-17",
@@ -562,47 +420,7 @@
         },
         {
             "store": "Coop",
-            "title": "Coop országos (abc és szuper), 12.10.–12.16.",
-            "url": "https://katalogus.coop.hu/coop-orszagos-szorolap-2026-december-2-het-abc-szuper/",
-            "kategoria": "haztartas",
-            "valid_from": "2026-12-10",
-            "valid_to": "2026-12-16",
-            "valtozat": null,
-            "valtozatok": [
-                "Hétforrás – abc, szuper",
-                "Mecsek – abc, szuper",
-                "Nyírzem/Szabolcs – abc, szuper",
-                "Honi – abc, szuper"
-            ]
-        },
-        {
-            "store": "Coop",
-            "title": "Coop Szolnok/Eger és Vidéke (regionális szórólap), 12.10.–12.16.",
-            "url": "https://katalogus.coop.hu/coop-coop-szolnok-szorolap-2026-december-2-het/",
-            "kategoria": "haztartas",
-            "valid_from": "2026-12-10",
-            "valid_to": "2026-12-16",
-            "valtozat": null,
-            "valtozatok": [
-                "Tisza – abc, szuper",
-                "Tisza – Szuper Plusz"
-            ]
-        },
-        {
-            "store": "Coop",
-            "title": "Coop Tisza (abc és szuper), 12.10.–12.16.",
-            "url": "https://katalogus.coop.hu/coop-tisza-szorolap-2026-december-2-het-abc-szuper/",
-            "kategoria": "haztartas",
-            "valid_from": "2026-12-10",
-            "valid_to": "2026-12-16",
-            "valtozat": null,
-            "valtozatok": [
-                "Tisza – abc, szuper"
-            ]
-        },
-        {
-            "store": "Coop",
-            "title": "Coop Tisza (abc és szuper), jövő hét: 12.17.–12.27.",
+            "title": "Coop Tisza (abc és szuper), 12.17.–12.27.",
             "url": "https://katalogus.coop.hu/coop-tisza-szorolap-2026-december-3-het-abc-szuper/",
             "kategoria": "haztartas",
             "valid_from": "2026-12-17",
@@ -626,43 +444,7 @@
         },
         {
             "store": "Coop",
-            "title": "Coop Alföld Szuper Plusz, 12.10.–12.16.",
-            "url": "https://katalogus.coop.hu/coop-alfold-szorolap-2026-december-2-het-szuper-plusz/",
-            "kategoria": "haztartas",
-            "valid_from": "2026-12-10",
-            "valid_to": "2026-12-16",
-            "valtozat": null,
-            "valtozatok": [
-                "Alföld – Szuper Plusz"
-            ]
-        },
-        {
-            "store": "Coop",
-            "title": "Coop Észak-Kelet Szuper Plusz, 12.10.–12.16.",
-            "url": "https://katalogus.coop.hu/coop-eszak-kelet-szorolap-2026-december-2-het-szuper-plusz/",
-            "kategoria": "haztartas",
-            "valid_from": "2026-12-10",
-            "valid_to": "2026-12-16",
-            "valtozat": null,
-            "valtozatok": [
-                "Észak-Kelet – Szuper Plusz"
-            ]
-        },
-        {
-            "store": "Coop",
-            "title": "Coop Tisza Szuper Plusz, 12.10.–12.16.",
-            "url": "https://katalogus.coop.hu/coop-tisza-szorolap-2026-december-2-het-szuper-plusz/",
-            "kategoria": "haztartas",
-            "valid_from": "2026-12-10",
-            "valid_to": "2026-12-16",
-            "valtozat": null,
-            "valtozatok": [
-                "Tisza – Szuper Plusz"
-            ]
-        },
-        {
-            "store": "Coop",
-            "title": "Coop Tisza Szuper Plusz, jövő hét: 12.17.–12.27.",
+            "title": "Coop Tisza Szuper Plusz, 12.17.–12.27.",
             "url": "https://katalogus.coop.hu/coop-tisza-szorolap-2026-december-3-het-szuper-plusz/",
             "kategoria": "haztartas",
             "valid_from": "2026-12-17",
@@ -674,16 +456,7 @@
         },
         {
             "store": "CBA",
-            "title": "CBA akciós újság, 12.10.–12.16.",
-            "url": "https://www.cba.hu/3d-flip-book/december-10-16/",
-            "kategoria": "haztartas",
-            "valid_from": "2026-12-10",
-            "valid_to": "2026-12-16",
-            "valtozat": null
-        },
-        {
-            "store": "CBA",
-            "title": "CBA akciós újság, jövő hét: 12.17.–12.31.",
+            "title": "CBA akciós újság, 12.17.–12.31.",
             "url": "https://www.cba.hu/3d-flip-book/december-17-31/",
             "kategoria": "haztartas",
             "valid_from": "2026-12-17",
@@ -701,16 +474,7 @@
         },
         {
             "store": "CBA Príma",
-            "title": "Príma akciós újság, 12.10.–12.16.",
-            "url": "https://www.prima.hu/3d-flip-book/december-10-16/",
-            "kategoria": "haztartas",
-            "valid_from": "2026-12-10",
-            "valid_to": "2026-12-16",
-            "valtozat": null
-        },
-        {
-            "store": "CBA Príma",
-            "title": "Príma akciós újság, jövő hét: 12.17.–12.31.",
+            "title": "Príma akciós újság, 12.17.–12.31.",
             "url": "https://www.prima.hu/3d-flip-book/december-17-31/",
             "kategoria": "haztartas",
             "valid_from": "2026-12-17",
@@ -737,7 +501,7 @@
         },
         {
             "store": "Príma Szeged",
-            "title": "Príma Szeged (Príma 5, Nova, Cédrus, Mórahalom), jövő hét: 12.17.–12.31.",
+            "title": "Príma Szeged (Príma 5, Nova, Cédrus, Mórahalom), 12.17.–12.31.",
             "url": "https://issuu.com/dataedgekft/docs/prima_47_het_205x293mm_scpaper?v=261216114836",
             "kategoria": "haztartas",
             "valid_from": "2026-12-17",
@@ -755,7 +519,7 @@
         },
         {
             "store": "Privát",
-            "title": "Privát akciós újság, jövő hét: 12.17.–12.31.",
+            "title": "Privát akciós újság, 12.17.–12.31.",
             "url": "https://drive.google.com/file/d/16BXdgmoB2nDGbhZI04t5MEaYDXlAC1QW/view?usp=sharing&v=Kepernyofoto-2026-12-15-14_30_46",
             "kategoria": "haztartas",
             "valid_from": "2026-12-17",
@@ -764,7 +528,7 @@
         },
         {
             "store": "Privát",
-            "title": "Privát Déli vármegyék akciós újság, jövő hét: 12.17.–12.31.",
+            "title": "Privát Déli vármegyék akciós újság, 12.17.–12.31.",
             "url": "https://drive.google.com/file/d/1d3NK7_Se3BShWE83xQ5gbqECzuemWVoZ/view?usp=sharing&v=Kepernyofoto-2026-12-15-14_31_51-1",
             "kategoria": "haztartas",
             "valid_from": "2026-12-17",
@@ -773,7 +537,7 @@
         },
         {
             "store": "Privát",
-            "title": "Privát MAX akciós újság, jövő hét: 12.17.–12.31.",
+            "title": "Privát MAX akciós újság, 12.17.–12.31.",
             "url": "https://drive.google.com/file/d/1vCERkNPasv0FkL22Dw12-m1Z6p-G4lk1/view?usp=sharing&v=Kepernyofoto-2026-12-15-14_29_37",
             "kategoria": "haztartas",
             "valid_from": "2026-12-17",
