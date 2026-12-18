@@ -1,5 +1,5 @@
 {
-    "last_updated": "2026-12-18 13:43:03",
+    "last_updated": "2026-12-18 16:43:42",
     "flyers": [
         {
             "store": "Aldi",
@@ -293,15 +293,6 @@
             "store": "Auchan",
             "title": "Auchan ünnepi ajándék katalógus, 12.17.–12.23.",
             "url": "https://reklamujsag.auchan.hu/online-katalogusok/2026/s51/2026-12-17-12-23-ajandek-katalogus/",
-            "kategoria": "haztartas",
-            "valid_from": "2026-12-17",
-            "valid_to": "2026-12-23",
-            "valtozat": "Hipermarket"
-        },
-        {
-            "store": "Auchan",
-            "title": "Auchan ünnepi pezsgő és bor ajánlataink, 12.17.–12.23.",
-            "url": "https://reklamujsag.auchan.hu/online-katalogusok/2026/s51/2026-12-17-23-unnepi-pezsgo-katalogus/",
             "kategoria": "haztartas",
             "valid_from": "2026-12-17",
             "valid_to": "2026-12-23",
