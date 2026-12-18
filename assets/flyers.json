@@ -1,5 +1,5 @@
 {
-    "last_updated": "2026-12-18 11:40:47",
+    "last_updated": "2026-12-18 12:40:48",
     "flyers": [
         {
             "store": "Aldi",
@@ -120,11 +120,29 @@
         },
         {
             "store": "Spar",
+            "title": "SPAR szórólap, később: 12.27.–12.31.",
+            "url": "https://www.spar.hu/ajanlatok/spar/261227-1-spar-szorolap",
+            "kategoria": "haztartas",
+            "valid_from": "2026-12-27",
+            "valid_to": "2026-12-31",
+            "valtozat": "SPAR"
+        },
+        {
+            "store": "Spar",
             "title": "INTERSPAR szórólap, 12.17.–12.28.",
             "url": "https://www.spar.hu/ajanlatok/interspar/261217-2-interspar-szorolap",
             "kategoria": "haztartas",
             "valid_from": "2026-12-17",
             "valid_to": "2026-12-28",
+            "valtozat": "INTERSPAR"
+        },
+        {
+            "store": "Spar",
+            "title": "INTERSPAR szórólap, később: 12.27.–12.31.",
+            "url": "https://www.spar.hu/ajanlatok/interspar/261227-2-interspar-szorolap",
+            "kategoria": "haztartas",
+            "valid_from": "2026-12-27",
+            "valid_to": "2026-12-31",
             "valtozat": "INTERSPAR"
         },
         {
