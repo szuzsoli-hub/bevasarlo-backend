@@ -1,5 +1,5 @@
 {
-    "last_updated": "2026-12-19 04:44:41",
+    "last_updated": "2026-12-21 09:06:07",
     "flyers": [
         {
             "store": "Aldi",
@@ -12,7 +12,7 @@
         },
         {
             "store": "Aldi",
-            "title": "ALDI akciós újság, később: 12.27.–12.31.",
+            "title": "ALDI akciós újság, jövő hét: 12.27.–12.31.",
             "url": "https://szorolap.aldi.hu/aldi_online_akcios_ujsag_2026_kw52",
             "kategoria": "haztartas",
             "valid_from": "2026-12-27",
@@ -21,7 +21,7 @@
         },
         {
             "store": "Aldi",
-            "title": "ALDI Középső sor, később: 12.27.-tól",
+            "title": "ALDI Középső sor, jövő hét: 12.27.-tól",
             "url": "https://szorolap.aldi.hu/aldi_kozepso_sor_2026_kw52",
             "kategoria": "egyeb",
             "valid_from": "2026-12-27",
@@ -48,7 +48,7 @@
         },
         {
             "store": "Lidl",
-            "title": "Lidl akciós újság, később: 12.27.–01.06.",
+            "title": "Lidl akciós újság, jövő hét: 12.27.–01.06.",
             "url": "https://www.lidl.hu/l/hu/ujsag/akcios-ujsag-52-het-2026/ar/0?lf=HHZ",
             "kategoria": "haztartas",
             "valid_from": "2026-12-27",
@@ -66,16 +66,7 @@
         },
         {
             "store": "Lidl",
-            "title": "Lidl regionális akciók – Debrecen, 12.17.–12.20.",
-            "url": "https://www.lidl.hu/l/hu/ujsag/regionalis-akciok-debrecen-gizella-utca-51het/ar/0?lf=HHZ",
-            "kategoria": "haztartas",
-            "valid_from": "2026-12-17",
-            "valid_to": "2026-12-20",
-            "valtozat": null
-        },
-        {
-            "store": "Lidl",
-            "title": "Lidl regionális akciók – Debrecen, később: 12.27.–01.03.",
+            "title": "Lidl regionális akciók – Debrecen, jövő hét: 12.27.–01.03.",
             "url": "https://www.lidl.hu/l/hu/ujsag/regionalis-akciok-debrecen-gizella-utca-52het/ar/0?lf=HHZ",
             "kategoria": "haztartas",
             "valid_from": "2026-12-27",
@@ -93,7 +84,7 @@
         },
         {
             "store": "Lidl",
-            "title": "Lidl nonfood kínálat, később: 12.27.–01.06.",
+            "title": "Lidl nonfood kínálat, jövő hét: 12.27.–01.06.",
             "url": "https://www.lidl.hu/l/hu/ujsag/akcios-ujsag-nonfood-52-het-2026/ar/0?lf=HHZ",
             "kategoria": "egyeb",
             "valid_from": "2026-12-27",
@@ -120,6 +111,15 @@
         },
         {
             "store": "Penny",
+            "title": "Penny reklámújság, jövő hét: 12.28.–01.06.",
+            "url": "https://files.rewe.co.at/PennyIntLeaflet/HU/2026525337620/",
+            "kategoria": "haztartas",
+            "valid_from": "2026-12-28",
+            "valid_to": "2027-01-06",
+            "valtozat": null
+        },
+        {
+            "store": "Penny",
             "title": "Penny Életmód katalógus",
             "url": "https://files.rewe.co.at/PennyIntLeaflet/HU/eletmod/",
             "kategoria": "haztartas",
@@ -138,7 +138,7 @@
         },
         {
             "store": "Spar",
-            "title": "SPAR szórólap, később: 12.27.–12.31.",
+            "title": "SPAR szórólap, jövő hét: 12.27.–12.31.",
             "url": "https://www.spar.hu/ajanlatok/spar/261227-1-spar-szorolap",
             "kategoria": "haztartas",
             "valid_from": "2026-12-27",
@@ -156,7 +156,7 @@
         },
         {
             "store": "Spar",
-            "title": "INTERSPAR szórólap, később: 12.27.–12.31.",
+            "title": "INTERSPAR szórólap, jövő hét: 12.27.–12.31.",
             "url": "https://www.spar.hu/ajanlatok/interspar/261227-2-interspar-szorolap",
             "kategoria": "haztartas",
             "valid_from": "2026-12-27",
@@ -174,7 +174,7 @@
         },
         {
             "store": "Spar",
-            "title": "SPAR market és City SPAR szórólap, később: 12.27.–12.31.",
+            "title": "SPAR market és City SPAR szórólap, jövő hét: 12.27.–12.31.",
             "url": "https://www.spar.hu/ajanlatok/spar-market/261227-3-spar-market-city-spar",
             "kategoria": "haztartas",
             "valid_from": "2026-12-27",
@@ -237,11 +237,29 @@
         },
         {
             "store": "Tesco",
+            "title": "Tesco Hipermarket akciós újság, jövő hét: 12.27.–12.31.",
+            "url": "https://www.tesco.hu/akciok/katalogusok/hipermarket/tesco-ujsag-2026-12-27/1",
+            "kategoria": "haztartas",
+            "valid_from": "2026-12-27",
+            "valid_to": "2026-12-31",
+            "valtozat": "Hipermarket"
+        },
+        {
+            "store": "Tesco",
             "title": "Tesco Szupermarket akciós újság, 12.17.–12.24.",
             "url": "https://www.tesco.hu/akciok/katalogusok/szupermarket/tesco-ujsag-2026-12-17/1",
             "kategoria": "haztartas",
             "valid_from": "2026-12-17",
             "valid_to": "2026-12-24",
+            "valtozat": "Szupermarket"
+        },
+        {
+            "store": "Tesco",
+            "title": "Tesco Szupermarket akciós újság, jövő hét: 12.27.–12.31.",
+            "url": "https://www.tesco.hu/akciok/katalogusok/szupermarket/tesco-ujsag-2026-12-27/1",
+            "kategoria": "haztartas",
+            "valid_from": "2026-12-27",
+            "valid_to": "2026-12-31",
             "valtozat": "Szupermarket"
         },
         {
@@ -255,7 +273,7 @@
         },
         {
             "store": "Tesco",
-            "title": "Tesco katalógus, jövő hét: 12.21.–12.24.",
+            "title": "Tesco katalógus, 12.21.–12.24.",
             "url": "https://www.tesco.hu/akciok/katalogusok/katalogus/tesco-ujsag-2026-12-21/1",
             "kategoria": "haztartas",
             "valid_from": "2026-12-21",
