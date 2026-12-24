@@ -1,15 +1,6 @@
 {
-    "last_updated": "2026-12-23 04:44:53",
+    "last_updated": "2026-12-24 04:44:08",
     "flyers": [
-        {
-            "store": "Aldi",
-            "title": "ALDI akciós újság, 12.17.–12.23.",
-            "url": "https://szorolap.aldi.hu/aldi_online_akcios_ujsag_2026_kw51",
-            "kategoria": "haztartas",
-            "valid_from": "2026-12-17",
-            "valid_to": "2026-12-23",
-            "valtozat": null
-        },
         {
             "store": "Aldi",
             "title": "ALDI akciós újság, jövő hét: 12.27.–12.31.",
@@ -39,15 +30,6 @@
         },
         {
             "store": "Lidl",
-            "title": "Lidl akciós újság, 12.17.–12.23.",
-            "url": "https://www.lidl.hu/l/hu/ujsag/akcios-ujsag-51-het-2026/ar/0?lf=HHZ",
-            "kategoria": "haztartas",
-            "valid_from": "2026-12-17",
-            "valid_to": "2026-12-23",
-            "valtozat": null
-        },
-        {
-            "store": "Lidl",
             "title": "Lidl akciós újság, jövő hét: 12.27.–01.06.",
             "url": "https://www.lidl.hu/l/hu/ujsag/akcios-ujsag-52-het-2026/ar/0?lf=HHZ",
             "kategoria": "haztartas",
@@ -71,15 +53,6 @@
             "kategoria": "haztartas",
             "valid_from": "2026-12-27",
             "valid_to": "2027-01-03",
-            "valtozat": null
-        },
-        {
-            "store": "Lidl",
-            "title": "Lidl nonfood kínálat, 12.17.–12.23.",
-            "url": "https://www.lidl.hu/l/hu/ujsag/akcios-ujsag-nonfood-51-het-2026/ar/0?lf=HHZ",
-            "kategoria": "egyeb",
-            "valid_from": "2026-12-17",
-            "valid_to": "2026-12-23",
             "valtozat": null
         },
         {
@@ -318,30 +291,12 @@
         },
         {
             "store": "Auchan",
-            "title": "Auchan heti Hipermarket ajánlataink, 12.17.–12.23.",
-            "url": "https://reklamujsag.auchan.hu/online-katalogusok/2026/tr51/2026-12-17-12-23-heti-hipermarket-ajanlataink/",
-            "kategoria": "haztartas",
-            "valid_from": "2026-12-17",
-            "valid_to": "2026-12-23",
-            "valtozat": "Hipermarket"
-        },
-        {
-            "store": "Auchan",
             "title": "Auchan heti Hipermarket ajánlataink, 12.22.–12.31.",
             "url": "https://reklamujsag.auchan.hu/online-katalogusok/2026/tr52/2026-12-22-31-heti-hipermarket-ajanlataink/",
             "kategoria": "haztartas",
             "valid_from": "2026-12-22",
             "valid_to": "2026-12-31",
             "valtozat": "Hipermarket"
-        },
-        {
-            "store": "Auchan",
-            "title": "Auchan heti Szupermarket ajánlataink, 12.17.–12.23.",
-            "url": "https://reklamujsag.auchan.hu/online-katalogusok/2026/tr51/2026-12-17-12-23-heti-szupermarket-ajanlataink/",
-            "kategoria": "haztartas",
-            "valid_from": "2026-12-17",
-            "valid_to": "2026-12-23",
-            "valtozat": "Szupermarket"
         },
         {
             "store": "Auchan",
@@ -354,74 +309,11 @@
         },
         {
             "store": "Auchan",
-            "title": "Auchan karácsonyi ajándék ajánlataink, 11.19.–12.23.",
-            "url": "https://reklamujsag.auchan.hu/online-katalogusok/2026/tr110/2026-11-19-12-23-karacsonyi-ajandek-ajanlataink/",
-            "kategoria": "haztartas",
-            "valid_from": "2026-11-19",
-            "valid_to": "2026-12-23",
-            "valtozat": "Hipermarket"
-        },
-        {
-            "store": "Auchan",
-            "title": "Auchan karácsonyi élelmiszer ajánlataink, 11.19.–12.23.",
-            "url": "https://reklamujsag.auchan.hu/online-katalogusok/2026/tr110/2026-11-19-12-23-karacsonyi-elelmiszer-ajanlataink/",
-            "kategoria": "haztartas",
-            "valid_from": "2026-11-19",
-            "valid_to": "2026-12-23",
-            "valtozat": "Hipermarket"
-        },
-        {
-            "store": "Auchan",
             "title": "Auchan újévi ajánlataink, 12.17.–12.30.",
             "url": "https://reklamujsag.auchan.hu/online-katalogusok/2026/tr51/2026-12-17-12-30-ujevi-ajanlataink/",
             "kategoria": "haztartas",
             "valid_from": "2026-12-17",
             "valid_to": "2026-12-30",
-            "valtozat": "Hipermarket"
-        },
-        {
-            "store": "Auchan",
-            "title": "Auchan ünnepi ajándék katalógus, 12.17.–12.23.",
-            "url": "https://reklamujsag.auchan.hu/online-katalogusok/2026/s51/2026-12-17-12-23-ajandek-katalogus/",
-            "kategoria": "haztartas",
-            "valid_from": "2026-12-17",
-            "valid_to": "2026-12-23",
-            "valtozat": "Hipermarket"
-        },
-        {
-            "store": "Auchan",
-            "title": "Auchan ünnepi pezsgő és bor ajánlataink, 12.17.–12.23.",
-            "url": "https://reklamujsag.auchan.hu/online-katalogusok/2026/s51/2026-12-17-23-unnepi-pezsgo-katalogus/",
-            "kategoria": "haztartas",
-            "valid_from": "2026-12-17",
-            "valid_to": "2026-12-23",
-            "valtozat": "Hipermarket"
-        },
-        {
-            "store": "Auchan",
-            "title": "Auchan karácsonyi elektronikai ajánlataink, 12.10.–12.23.",
-            "url": "https://reklamujsag.auchan.hu/online-katalogusok/2026/s50/2026-12-10-12-23-karacsonyi-elektronikai-ajanlataink/",
-            "kategoria": "egyeb",
-            "valid_from": "2026-12-10",
-            "valid_to": "2026-12-23",
-            "valtozat": "Hipermarket"
-        },
-        {
-            "store": "Auchan",
-            "title": "Auchan karácsonyi műszaki katalógus, 12.03.–12.23.",
-            "url": "https://reklamujsag.auchan.hu/online-katalogusok/2026/tr212/2026-12-03-12-23-karacsinyi-muszaki-ajanlataink/",
-            "kategoria": "egyeb",
-            "valid_from": "2026-12-03",
-            "valid_to": "2026-12-23",
-            "valtozat": "Hipermarket"
-        },
-        {
-            "store": "Auchan",
-            "title": "Auchan ünnepi ruházati ajánlataink, 11.26.–12.23.",
-            "url": "https://reklamujsag.auchan.hu/online-katalogusok/2026/tr48/2026-11-26-12-23-unnepi-ruhazati-ajanlataink/",
-            "kategoria": "egyeb",
-            "valid_from": "2026-11-26",
-            "valid_to": "2026-12-23",
             "valtozat": "Hipermarket"
         },
         {
@@ -435,11 +327,11 @@
         },
         {
             "store": "Metro",
-            "title": "Metro Márkák katalógus, 12.01.–12.23.",
-            "url": "https://katalogus.metro.hu/markak-katalogus-2026-12/page/1",
+            "title": "Metro Ázsiai ízek, 07.01.-tól",
+            "url": "https://katalogus.metro.hu/azsiai-izek-katalogus/page/1",
             "kategoria": "haztartas",
-            "valid_from": "2026-12-01",
-            "valid_to": "2026-12-23",
+            "valid_from": "2026-07-01",
+            "valid_to": null,
             "valtozat": null
         },
         {
@@ -576,18 +468,6 @@
         },
         {
             "store": "Coop",
-            "title": "Hunor Coop decemberi akció, 12.03.–12.23.",
-            "url": "https://katalogus.coop.hu/coop-hunor-coop-szorolap-2026-december-1-2-3-het/",
-            "kategoria": "haztartas",
-            "valid_from": "2026-12-03",
-            "valid_to": "2026-12-23",
-            "valtozat": null,
-            "valtozatok": [
-                "Hunor – abc, szuper"
-            ]
-        },
-        {
-            "store": "Coop",
             "title": "Coop Tisza Szuper Plusz, 12.17.–12.27.",
             "url": "https://katalogus.coop.hu/coop-tisza-szorolap-2026-december-3-het-szuper-plusz/",
             "kategoria": "haztartas",
@@ -650,15 +530,6 @@
             "kategoria": "haztartas",
             "valid_from": "2026-12-17",
             "valid_to": "2026-12-31",
-            "valtozat": null
-        },
-        {
-            "store": "Príma Szeged",
-            "title": "Príma Szeged Extra ajánlat (Príma 5, Nova, Cédrus, Mórahalom), 12.03.–12.24.",
-            "url": "https://issuu.com/dataedgekft/docs/p5_m_rahalom_2022_okt_ber_szorolap_v03?v=261124092511",
-            "kategoria": "haztartas",
-            "valid_from": "2026-12-03",
-            "valid_to": "2026-12-24",
             "valtozat": null
         },
         {
