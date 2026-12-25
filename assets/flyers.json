@@ -1,5 +1,5 @@
 {
-    "last_updated": "2026-12-24 04:44:08",
+    "last_updated": "2026-12-25 04:44:17",
     "flyers": [
         {
             "store": "Aldi",
@@ -237,15 +237,6 @@
         },
         {
             "store": "Tesco",
-            "title": "Tesco Hipermarket akciós újság, 12.17.–12.24.",
-            "url": "https://www.tesco.hu/akciok/katalogusok/hipermarket/tesco-ujsag-2026-12-17/1",
-            "kategoria": "haztartas",
-            "valid_from": "2026-12-17",
-            "valid_to": "2026-12-24",
-            "valtozat": "Hipermarket"
-        },
-        {
-            "store": "Tesco",
             "title": "Tesco Hipermarket akciós újság, jövő hét: 12.27.–12.31.",
             "url": "https://www.tesco.hu/akciok/katalogusok/hipermarket/tesco-ujsag-2026-12-27/1",
             "kategoria": "haztartas",
@@ -255,39 +246,12 @@
         },
         {
             "store": "Tesco",
-            "title": "Tesco Szupermarket akciós újság, 12.17.–12.24.",
-            "url": "https://www.tesco.hu/akciok/katalogusok/szupermarket/tesco-ujsag-2026-12-17/1",
-            "kategoria": "haztartas",
-            "valid_from": "2026-12-17",
-            "valid_to": "2026-12-24",
-            "valtozat": "Szupermarket"
-        },
-        {
-            "store": "Tesco",
             "title": "Tesco Szupermarket akciós újság, jövő hét: 12.27.–12.31.",
             "url": "https://www.tesco.hu/akciok/katalogusok/szupermarket/tesco-ujsag-2026-12-27/1",
             "kategoria": "haztartas",
             "valid_from": "2026-12-27",
             "valid_to": "2026-12-31",
             "valtozat": "Szupermarket"
-        },
-        {
-            "store": "Tesco",
-            "title": "Tesco katalógus, 11.26.–12.24.",
-            "url": "https://www.tesco.hu/akciok/katalogusok/katalogus/tesco-ujsag-2026-11-26/1",
-            "kategoria": "haztartas",
-            "valid_from": "2026-11-26",
-            "valid_to": "2026-12-24",
-            "valtozat": "Hipermarket"
-        },
-        {
-            "store": "Tesco",
-            "title": "Tesco katalógus, 12.21.–12.24.",
-            "url": "https://www.tesco.hu/akciok/katalogusok/katalogus/tesco-ujsag-2026-12-21/1",
-            "kategoria": "haztartas",
-            "valid_from": "2026-12-21",
-            "valid_to": "2026-12-24",
-            "valtozat": "Hipermarket"
         },
         {
             "store": "Auchan",
