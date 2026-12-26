@@ -1,5 +1,5 @@
 {
-    "last_updated": "2026-12-25 04:44:17",
+    "last_updated": "2026-12-26 04:44:25",
     "flyers": [
         {
             "store": "Aldi",
@@ -8,6 +8,15 @@
             "kategoria": "haztartas",
             "valid_from": "2026-12-27",
             "valid_to": "2026-12-31",
+            "valtozat": null
+        },
+        {
+            "store": "Aldi",
+            "title": "ALDI akciós újság, jövő hét: 01.02.–01.06.",
+            "url": "https://szorolap.aldi.hu/aldi_online_akcios_ujsag_2026_kw53",
+            "kategoria": "haztartas",
+            "valid_from": "2027-01-02",
+            "valid_to": "2027-01-06",
             "valtozat": null
         },
         {
@@ -21,10 +30,10 @@
         },
         {
             "store": "Aldi",
-            "title": "ALDI Középső sor, 12.17.-tól",
-            "url": "https://szorolap.aldi.hu/aldi_kozepso_sor_2026_kw51",
+            "title": "ALDI Középső sor, jövő hét: 01.02.-tól",
+            "url": "https://szorolap.aldi.hu/aldi_kozepso_sor_2026_kw53",
             "kategoria": "egyeb",
-            "valid_from": "2026-12-17",
+            "valid_from": "2027-01-02",
             "valid_to": null,
             "valtozat": null
         },
@@ -120,7 +129,7 @@
         },
         {
             "store": "Spar",
-            "title": "SPAR szórólap, később: 01.02.–01.06.",
+            "title": "SPAR szórólap, jövő hét: 01.02.–01.06.",
             "url": "https://www.spar.hu/ajanlatok/spar/270102-1-spar-szorolap-p",
             "kategoria": "haztartas",
             "valid_from": "2027-01-02",
@@ -147,7 +156,7 @@
         },
         {
             "store": "Spar",
-            "title": "INTERSPAR szórólap, később: 01.02.–01.06.",
+            "title": "INTERSPAR szórólap, jövő hét: 01.02.–01.06.",
             "url": "https://www.spar.hu/ajanlatok/interspar/270102-2-interspar-szorolap-p",
             "kategoria": "haztartas",
             "valid_from": "2027-01-02",
@@ -174,7 +183,7 @@
         },
         {
             "store": "Spar",
-            "title": "SPAR market szórólap, később: 01.02.–01.06.",
+            "title": "SPAR market szórólap, jövő hét: 01.02.–01.06.",
             "url": "https://www.spar.hu/ajanlatok/spar-market/270102-4-spar-market",
             "kategoria": "haztartas",
             "valid_from": "2027-01-02",
@@ -219,7 +228,7 @@
         },
         {
             "store": "Spar",
-            "title": "INTERSPAR Fehér hetek katalógus, később: 01.02.–01.13.",
+            "title": "INTERSPAR Fehér hetek katalógus, jövő hét: 01.02.–01.13.",
             "url": "https://www.spar.hu/ajanlatok/interspar/270102-3-interspar-feher-hetek",
             "kategoria": "egyeb",
             "valid_from": "2027-01-02",
