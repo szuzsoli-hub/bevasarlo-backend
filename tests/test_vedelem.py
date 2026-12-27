@@ -42,13 +42,26 @@ def cimrol(n, **tobb):
     return dict(FEJLEC, **{"CF-Connecting-IP": f"203.0.113.{n}"}, **tobb)
 
 
+class KapcsolatHiba(Exception):
+    """Az openai.APIConnectionError helyett (az időtúllépés is ilyen)."""
+
+
+class AllapotHiba(Exception):
+    """Az openai.APIStatusError helyett."""
+
+    def __init__(self, status_code):
+        self.status_code = status_code
+
+
 @pytest.fixture(scope="module")
 def szerver():
     os.environ["BACKEND_API_KEY"] = KULCS
     os.environ.pop("BACKEND_API_KEY_OLD", None)
     os.environ["API_KEY"] = "nem-hasznalt"
     os.environ["REVENUECAT_WEBHOOK_AUTH"] = WEBHOOK_KULCS
-    sys.modules["openai"] = types.SimpleNamespace(OpenAI=lambda **_: object())
+    sys.modules["openai"] = types.SimpleNamespace(
+        OpenAI=lambda **beallitas: types.SimpleNamespace(beallitas=beallitas),
+        APIConnectionError=KapcsolatHiba)
     sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
     with mock.patch("pymongo.MongoClient", mongomock.MongoClient):
         sys.modules.pop("main", None)
@@ -109,26 +122,42 @@ def ai(szerver, monkeypatch):
     """Minden azonosító Pro; a kulcsok: a saját, plusz az esetleges
     előfizetés (allapot["tx"][azonosító])."""
     allapot = {"tx": {}, "pro": True, "openai": 0, "varj": None, "hivas": None,
-               "valasz": '{"product_name": "Tej"}', "vege": "stop"}
+               "valasz": '{"product_name": "Tej"}', "vege": "stop", "idohatarok": [],
+               # (mp, hiba) az egymás utáni AI-hívásokhoz; ami nincs itt, azonnal jó.
+               "lepesek": [], "elofizetes_mp": 0, "ora": 1000.0,
+               "usage": types.SimpleNamespace(
+                   prompt_tokens=2345, completion_tokens=456,
+                   completion_tokens_details=types.SimpleNamespace(reasoning_tokens=321))}
+
+    def telik(mp):
+        allapot["ora"] += mp
+
+    monkeypatch.setattr(szerver, "time", types.SimpleNamespace(
+        monotonic=lambda: allapot["ora"], sleep=telik), raising=False)
 
     def lekerdez(app_user_id):
+        telik(allapot["elofizetes_mp"])
         kulcsok = ["id:" + szerver.ujjlenyomat(app_user_id)]
         tx = allapot["tx"].get(app_user_id)
         if tx:
             kulcsok.append("tx:" + szerver.ujjlenyomat(tx))
         return allapot["pro"], 0, kulcsok
 
-    def create(**hivas):
+    def create(timeout=None, **hivas):
         allapot["openai"] += 1
         allapot["hivas"] = hivas
+        allapot["idohatarok"].append(timeout)
+        if allapot["lepesek"]:
+            mp, hiba = allapot["lepesek"].pop(0)
+            telik(mp)
+            if hiba:
+                raise hiba
         if allapot["varj"]:
             allapot["varj"].wait(5)
         uzenet = types.SimpleNamespace(content=allapot["valasz"])
         return types.SimpleNamespace(
             choices=[types.SimpleNamespace(message=uzenet, finish_reason=allapot["vege"])],
-            usage=types.SimpleNamespace(
-                prompt_tokens=2345, completion_tokens=456,
-                completion_tokens_details=types.SimpleNamespace(reasoning_tokens=321)))
+            **({} if allapot["usage"] == "hianyzik" else {"usage": allapot["usage"]}))
 
     monkeypatch.setattr(szerver, "revenuecat_lekerdez", lekerdez)
     monkeypatch.setattr(szerver, "client", types.SimpleNamespace(
@@ -658,7 +687,7 @@ def lenyomat(hivas):
 def luna_hivas(hivas):
     kep = hivas["messages"][1]["content"][1]["image_url"]
     return (hivas["model"] == "gpt-6-luna" and "max_tokens" not in hivas
-            and hivas["max_completion_tokens"] == 2000
+            and hivas["max_completion_tokens"] == 4000
             and hivas["reasoning_effort"] == "low" and kep["detail"] == "high")
 
 
@@ -704,7 +733,21 @@ def test_foto_proba_azonosito_csak_neki_luna(app, szerver, ai, monkeypatch, caps
     assert "proba-azonosito" not in ki and "Tej" not in ki
 
 
-@pytest.mark.parametrize("modell", ["gpt-4o", "gpt-6-luna"])
+def levonva(app):
+    """Hány kép fogyott a 60-ból."""
+    return 60 - keret(app, "anna").get_json()["remaining"]
+
+
+@pytest.fixture(params=["gpt-4o", "gpt-6-luna"])
+def modell(request, szerver, monkeypatch):
+    monkeypatch.setattr(szerver, "FOTO_MODELL", request.param)
+    return request.param
+
+
+URES = {"product_name": "", "packaging": "", "price_single": "",
+        "price_multi": "", "multi_condition": "", "unit_price": ""}
+
+
 @pytest.mark.parametrize("valasz, vege", [
     (None, "length"),                        # minden a gondolkodásra ment el
     ("", "stop"),
@@ -713,21 +756,119 @@ def test_foto_proba_azonosito_csak_neki_luna(app, szerver, ai, monkeypatch, caps
     ("nem json", "stop"),
     ("[]", "stop"),
     ("{}", "stop"),
+    (json.dumps(URES), "stop"),
+    (json.dumps(dict.fromkeys(URES)), "stop"),
+    (json.dumps(dict.fromkeys(URES, " \n")), "stop"),
+    ('{"product_name": null}', "stop"),
+    (json.dumps(dict(URES, multi_condition="2 db esetén")), "stop"),   # az app ebből nem mutat semmit
 ])
-def test_foto_rossz_valasz_nem_fogyaszt_keretet(app, szerver, ai, monkeypatch, capsys,
-                                                modell, valasz, vege):
-    monkeypatch.setattr(szerver, "FOTO_MODELL", modell)
+def test_foto_rossz_valasz_nem_fogyaszt_keretet(app, ai, capsys, modell, valasz, vege):
     ai.update(valasz=valasz, vege=vege)
     r = elemez(app, "anna")
     assert r.status_code == 500
     assert r.get_json() == {"error": "Most nem sikerült az elemzés. Kérlek, próbáld újra később!"}
-    assert keret(app, "anna").get_json()["remaining"] == 60
+    assert levonva(app) == 0
     assert f"{modell}, " in capsys.readouterr().out
 
 
-@pytest.mark.parametrize("modell", ["gpt-4o", "gpt-6-luna"])
-def test_foto_jo_valasz_eggyel_csokkenti_a_keretet(app, szerver, ai, monkeypatch, modell):
-    monkeypatch.setattr(szerver, "FOTO_MODELL", modell)
+@pytest.mark.parametrize("mezok", [
+    {"price_single": 399},                        # nincs product_name kulcs
+    {"product_name": None, "price_single": "399"},
+    {"price_multi": 299, "multi_condition": "2 db esetén"},
+    {"unit_price": "399 Ft/l"},
+    {"packaging": "1 l"},
+])
+def test_foto_nev_nelkuli_olvashato_kivagas_jo(app, ai, modell, mezok):
+    ai["valasz"] = json.dumps(mezok)
+    r = elemez(app, "anna")
+    assert r.status_code == 200
+    assert r.get_json() == dict(mezok, remaining=59, total=60)
+    assert levonva(app) == 1
+
+
+@pytest.mark.parametrize("usage", [
+    "hianyzik", None, types.SimpleNamespace(),
+    types.SimpleNamespace(prompt_tokens=1, completion_tokens=2),
+    types.SimpleNamespace(prompt_tokens=1, completion_tokens=2, completion_tokens_details=None),
+])
+def test_foto_hianyos_naploadat_nem_buktat(app, ai, modell, usage):
+    ai["usage"] = usage
+    assert elemez(app, "anna").status_code == 200
+    assert levonva(app) == 1
+
+
+def test_foto_naplo_barmilyen_hibaja_nem_buktat(app, ai, modell):
+    class Rossz:
+        @property
+        def completion_tokens_details(self):
+            raise RuntimeError("más alakú adat")
+    ai["usage"] = Rossz()
+    assert elemez(app, "anna").status_code == 200
+    assert levonva(app) == 1
+
+
+def test_foto_keret_elszamolasi_hiba_nem_siker(app, szerver, ai, modell, monkeypatch):
+    beszur = szerver.ai_naplo.insert_one
+
+    def hibas(adat):
+        if adat["status"] == "success":
+            raise RuntimeError("adatbázis")
+        return beszur(adat)
+    monkeypatch.setattr(szerver.ai_naplo, "insert_one", hibas)
+    assert elemez(app, "anna").status_code == 500
+
+
+def test_foto_keson_erkezo_siker_nem_fogyaszt(app, ai, modell):
+    # GP esete: 14 mp előfizetés-ellenőrzés + 40 mp hiba + 38 mp siker = 92 mp.
+    ai.update(elofizetes_mp=14, lepesek=[(40, KapcsolatHiba()), (38, None)])
+    assert elemez(app, "anna").status_code == 500
+    assert ai["idohatarok"] == [56, 15]          # mindig csak a maradék idő
+    assert levonva(app) == 0
+
+
+@pytest.mark.parametrize("mp, kod, levonas", [(56, 200, 1), (57, 500, 0)])
+def test_foto_hatarido_a_keres_elejetol(app, ai, modell, mp, kod, levonas):
+    ai.update(elofizetes_mp=14, lepesek=[(mp, None)])
+    assert elemez(app, "anna").status_code == kod
+    ai["elofizetes_mp"] = 0
+    assert levonva(app) == levonas
+
+
+def test_foto_lejart_keretnel_nincs_ai_hivas(app, ai, modell):
+    ai["elofizetes_mp"] = 71
+    assert elemez(app, "anna").status_code == 500
+    assert ai["openai"] == 0
+    # Az első kísérlet után sem indul új, ha nem maradt idő.
+    ai.update(elofizetes_mp=0, lepesek=[(70, KapcsolatHiba())])
+    assert elemez(app, "anna").status_code == 500
+    assert ai["openai"] == 1
+    assert levonva(app) == 0
+
+
+@pytest.mark.parametrize("hiba", [KapcsolatHiba(), AllapotHiba(429), AllapotHiba(503)])
+def test_foto_atmeneti_hiba_utan_egyszer_ujra(app, ai, modell, hiba):
+    ai["lepesek"] = [(5, hiba)]
+    assert elemez(app, "anna").status_code == 200
+    assert ai["openai"] == 2
+    assert levonva(app) == 1
+    ai["lepesek"] = [(5, hiba), (5, hiba)]
+    assert elemez(app, "anna").status_code == 500
+    assert ai["openai"] == 4                     # harmadszor már nem próbálja
+    assert levonva(app) == 1
+
+
+def test_foto_vegleges_hibanal_nincs_ujraprobalas(app, ai, modell):
+    ai["lepesek"] = [(1, AllapotHiba(400))]
+    assert elemez(app, "anna").status_code == 500
+    assert ai["openai"] == 1
+    assert levonva(app) == 0
+
+
+def test_foto_a_csomag_sajat_ismetlese_kikapcsolva():
+    assert betolt().client.beallitas["max_retries"] == 0
+
+
+def test_foto_jo_valasz_eggyel_csokkenti_a_keretet(app, szerver, ai, modell):
     mezok = {"product_name": "Tej", "packaging": "1 l", "price_single": 399,
              "price_multi": "", "multi_condition": None, "unit_price": "399 Ft/l"}
     ai["valasz"] = json.dumps(mezok)

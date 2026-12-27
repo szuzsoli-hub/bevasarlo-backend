@@ -1,6 +1,7 @@
 import os
 import hmac
-from flask import Flask, request, jsonify, Response
+from flask import Flask, request, jsonify, Response, g
+import openai
 from openai import OpenAI
 import base64
 import json
@@ -156,6 +157,7 @@ def felhasznalo_korlat_egy(azonosito, szabaly):
 
 @app.before_request
 def keresek_cimenkent():
+    g.kezdet = time.monotonic()  # a legelső kapuőr: innen számít a FOTO_IDOKERET
     # A Socket.IO már élő kapcsolatának kérései (sid) nem számítanak, csak az
     # új kapcsolat; különben a régi, hosszú lekérdezéses mód is beleszámítana.
     if request.path.startswith('/socket.io/') and request.args.get('sid'):
@@ -187,7 +189,8 @@ def require_api_key():
 # 🔒 KULCSOK ÉS ADATBÁZIS (Render Environment)
 # ==============================================================================
 API_KEY = os.environ.get("API_KEY")
-client = OpenAI(api_key=API_KEY)
+# Csak a fotós AI használja; az újrapróbálás a foto_hivas() dolga.
+client = OpenAI(api_key=API_KEY, max_retries=0)
 
 MONGO_URI = os.environ.get("MONGO_URI")
 mongo_client = MongoClient(MONGO_URI, tlsCAFile=certifi.where())
@@ -399,7 +402,7 @@ AI_PRO_MONTHLY_QUOTA = 60
 # válaszhatárba számít, ezért kell neki a bővebb határ.
 FOTO_MODELLEK = {
     "gpt-4o": ({"max_tokens": 300}, {}),
-    "gpt-6-luna": ({"max_completion_tokens": 2000, "reasoning_effort": "low"},
+    "gpt-6-luna": ({"max_completion_tokens": 4000, "reasoning_effort": "low"},
                    {"detail": "high"}),
 }
 
@@ -418,15 +421,52 @@ FOTO_MODELL = foto_modell_env(os.environ.get("FOTO_MODELL"))
 FOTO_PROBA_AZONOSITOK = {a.strip() for a in (os.environ.get("FOTO_PROBA_AZONOSITOK") or "").split(",") if a.strip()}
 
 
+# Ennyi mp-e van egy képelemzésnek a kérés elejétől, az előfizetés
+# ellenőrzésével együtt. Az app 90 mp-nél feladja; ami utána készülne el, azt a
+# vásárló nem látná, mégis levonnánk a keretéből.
+FOTO_IDOKERET = 70
+
+# Amiből az app eredményt mutat. A multi_condition egymagában nem elég: az app
+# csak a price_multi mellé írja ki, különben "Sikertelen elemzés" lesz.
+FOTO_LATHATO_MEZOK = ("product_name", "packaging", "price_single", "price_multi", "unit_price")
+
+
+def foto_hasznalhato(eredmeny):
+    return isinstance(eredmeny, dict) and any(
+        eredmeny.get(m) is not None and str(eredmeny[m]).strip() for m in FOTO_LATHATO_MEZOK)
+
+
+def foto_hivas(hatarido, **keres):
+    """Az AI válasza; átmeneti hibánál egyszer újrapróbálja, a maradék időből."""
+    for utolso in (False, True):
+        maradek = hatarido - time.monotonic()
+        if maradek <= 0:
+            raise TimeoutError("lejárt az időkeret")
+        try:
+            return client.chat.completions.create(timeout=maradek, **keres)
+        except Exception as e:
+            kod = getattr(e, "status_code", None) or 0
+            atmeneti = isinstance(e, openai.APIConnectionError) or kod in (408, 409, 429) or kod >= 500
+            if utolso or not atmeneti:
+                raise
+            print(f"📸 Képelemzés: átmeneti hiba ({type(e).__name__}), újrapróbálás.")
+            time.sleep(1)
+
+
 def foto_naplo(modell, kezdet, valasz):
-    """Egy képelemzés a naplóba: modell, idő, felhasznált mennyiség. Kép,
-    terméknév, azonosító nem kerül bele."""
-    u = valasz.usage
-    reszlet = u and u.completion_tokens_details
-    print(f"📸 Képelemzés: {modell}, {time.monotonic() - kezdet:.1f} mp, "
-          f"be {u.prompt_tokens if u else '?'}, ki {u.completion_tokens if u else '?'} "
-          f"(gondolkodás {reszlet.reasoning_tokens if reszlet else '?'}), "
-          f"vége: {valasz.choices[0].finish_reason}")
+    """Egy képelemzés a naplóba: modell, idő (az AI-é és a kérés elejétől),
+    felhasznált mennyiség. Kép, terméknév, azonosító nem kerül bele. A jó
+    választ a napló hibája nem buktathatja el."""
+    try:
+        most = time.monotonic()
+        u = getattr(valasz, "usage", None)
+        reszlet = getattr(u, "completion_tokens_details", None)
+        print(f"📸 Képelemzés: {modell}, AI {most - kezdet:.1f} mp, összesen {most - g.kezdet:.1f} mp, "
+              f"be {getattr(u, 'prompt_tokens', '?')}, ki {getattr(u, 'completion_tokens', '?')} "
+              f"(gondolkodás {getattr(reszlet, 'reasoning_tokens', '?')}), "
+              f"vége: {valasz.choices[0].finish_reason}")
+    except Exception as e:
+        print(f"📸 Képelemzés: {modell}, naplózási hiba ({type(e).__name__}).")
 
 
 def ai_monthly_usage(app_user_id, now, kulcsok=()):
@@ -570,9 +610,11 @@ def _analyze_image(app_user_id):
     modell = "gpt-6-luna" if app_user_id in FOTO_PROBA_AZONOSITOK else FOTO_MODELL
     hivas_beallitas, kep_beallitas = FOTO_MODELLEK[modell]
     kezdet = time.monotonic()
+    hatarido = g.kezdet + FOTO_IDOKERET
 
     try:
-        response = client.chat.completions.create(
+        response = foto_hivas(
+            hatarido,
             model=modell,
             messages=[
                 {
@@ -619,12 +661,15 @@ def _analyze_image(app_user_id):
         )
         foto_naplo(modell, kezdet, response)
 
-        # Levágott, üres vagy hibás válasz: hibaüzenet, a keretből nem von le.
+        # Levágott, használhatatlan vagy elkésett válasz: hibaüzenet, a
+        # keretből nem von le.
         if response.choices[0].finish_reason == "length":
             raise ValueError("levágott válasz")
         parsed_result = json.loads(response.choices[0].message.content or "")
-        if not isinstance(parsed_result, dict) or "product_name" not in parsed_result:
-            raise ValueError("hibás válasz")
+        if not foto_hasznalhato(parsed_result):
+            raise ValueError("nincs használható adat")
+        if time.monotonic() > hatarido:
+            raise TimeoutError("lejárt az időkeret")
 
         ai_naplo.insert_one({
             "app_user_id": app_user_id,
