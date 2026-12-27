@@ -23,6 +23,7 @@ import os
 import sys
 import threading
 import types
+import hashlib
 from datetime import datetime, timezone
 from unittest import mock
 
@@ -107,7 +108,8 @@ def ket_csalad(app):
 def ai(szerver, monkeypatch):
     """Minden azonosító Pro; a kulcsok: a saját, plusz az esetleges
     előfizetés (allapot["tx"][azonosító])."""
-    allapot = {"tx": {}, "pro": True, "openai": 0, "varj": None}
+    allapot = {"tx": {}, "pro": True, "openai": 0, "varj": None, "hivas": None,
+               "valasz": '{"product_name": "Tej"}', "vege": "stop"}
 
     def lekerdez(app_user_id):
         kulcsok = ["id:" + szerver.ujjlenyomat(app_user_id)]
@@ -116,12 +118,17 @@ def ai(szerver, monkeypatch):
             kulcsok.append("tx:" + szerver.ujjlenyomat(tx))
         return allapot["pro"], 0, kulcsok
 
-    def create(**_):
+    def create(**hivas):
         allapot["openai"] += 1
+        allapot["hivas"] = hivas
         if allapot["varj"]:
             allapot["varj"].wait(5)
-        uzenet = types.SimpleNamespace(content='{"product_name": "Tej"}')
-        return types.SimpleNamespace(choices=[types.SimpleNamespace(message=uzenet)])
+        uzenet = types.SimpleNamespace(content=allapot["valasz"])
+        return types.SimpleNamespace(
+            choices=[types.SimpleNamespace(message=uzenet, finish_reason=allapot["vege"])],
+            usage=types.SimpleNamespace(
+                prompt_tokens=2345, completion_tokens=456,
+                completion_tokens_details=types.SimpleNamespace(reasoning_tokens=321)))
 
     monkeypatch.setattr(szerver, "revenuecat_lekerdez", lekerdez)
     monkeypatch.setattr(szerver, "client", types.SimpleNamespace(
@@ -634,6 +641,106 @@ def test_elemzesi_hiba_altalanos_szoveg(app, szerver, ai, monkeypatch):
     r = elemez(app, "anna")
     assert r.status_code == 500
     assert "sk-titok" not in r.get_data(as_text=True)
+
+
+# ===========================================================================
+# 6/b. A fotós AI modellje (FOTO_MODELL, FOTO_PROBA_AZONOSITOK)
+# ===========================================================================
+
+# A gpt-4o hívása a modellválasztás bevezetése előtt (4877213), minden mezővel.
+MAI_HIVAS = "ba4efa1cf309f3e875c3fe83e9c68a8428ad775786d92030da3f41d94fa08e31"
+
+
+def lenyomat(hivas):
+    return hashlib.sha256(json.dumps(hivas, ensure_ascii=False).encode()).hexdigest()
+
+
+def luna_hivas(hivas):
+    kep = hivas["messages"][1]["content"][1]["image_url"]
+    return (hivas["model"] == "gpt-6-luna" and "max_tokens" not in hivas
+            and hivas["max_completion_tokens"] == 2000
+            and hivas["reasoning_effort"] == "low" and kep["detail"] == "high")
+
+
+def betolt(**kornyezet):
+    """A main.py frissen betöltve, a megadott Render-beállításokkal."""
+    with mock.patch("pymongo.MongoClient", mongomock.MongoClient), \
+            mock.patch.dict(os.environ, kornyezet), mock.patch.dict(sys.modules):
+        sys.modules.pop("main")
+        return importlib.import_module("main")
+
+
+def test_foto_beallitas_nelkul_a_hivas_beture_a_mai(app, szerver, ai):
+    assert szerver.FOTO_MODELL == "gpt-4o" and szerver.FOTO_PROBA_AZONOSITOK == set()
+    assert elemez(app, "anna").status_code == 200
+    assert lenyomat(ai["hivas"]) == MAI_HIVAS
+
+
+def test_foto_beallitasok_a_kornyezetbol(szerver, capsys):
+    m = betolt(FOTO_MODELL=" gpt-6-luna ", FOTO_PROBA_AZONOSITOK=" anna, ,bela,")
+    assert m.FOTO_MODELL == "gpt-6-luna"
+    assert m.FOTO_PROBA_AZONOSITOK == {"anna", "bela"}
+    ures = betolt(FOTO_MODELL="", FOTO_PROBA_AZONOSITOK="")
+    assert (ures.FOTO_MODELL, ures.FOTO_PROBA_AZONOSITOK) == ("gpt-4o", set())
+    assert "FOTO_MODELL" not in capsys.readouterr().out
+    assert betolt(FOTO_MODELL="gpt-9").FOTO_MODELL == "gpt-4o"
+    assert "Ismeretlen FOTO_MODELL" in capsys.readouterr().out
+
+
+def test_foto_modell_luna_mindenkinek(app, szerver, ai, monkeypatch):
+    monkeypatch.setattr(szerver, "FOTO_MODELL", "gpt-6-luna")
+    assert elemez(app, "anna").status_code == 200
+    assert luna_hivas(ai["hivas"])
+
+
+def test_foto_proba_azonosito_csak_neki_luna(app, szerver, ai, monkeypatch, capsys):
+    monkeypatch.setattr(szerver, "FOTO_PROBA_AZONOSITOK", {"proba-azonosito-1"})
+    assert elemez(app, "proba-azonosito-1").status_code == 200
+    assert luna_hivas(ai["hivas"])
+    assert elemez(app, "proba-azonosito").status_code == 200
+    assert lenyomat(ai["hivas"]) == MAI_HIVAS
+    ki = capsys.readouterr().out
+    assert "gpt-6-luna" in ki and "be 2345, ki 456 (gondolkodás 321), vége: stop" in ki
+    assert "proba-azonosito" not in ki and "Tej" not in ki
+
+
+@pytest.mark.parametrize("modell", ["gpt-4o", "gpt-6-luna"])
+@pytest.mark.parametrize("valasz, vege", [
+    (None, "length"),                        # minden a gondolkodásra ment el
+    ("", "stop"),
+    ('{"product_name": "Te', "length"),
+    ('{"product_name": "Tej"}', "length"),
+    ("nem json", "stop"),
+    ("[]", "stop"),
+    ("{}", "stop"),
+])
+def test_foto_rossz_valasz_nem_fogyaszt_keretet(app, szerver, ai, monkeypatch, capsys,
+                                                modell, valasz, vege):
+    monkeypatch.setattr(szerver, "FOTO_MODELL", modell)
+    ai.update(valasz=valasz, vege=vege)
+    r = elemez(app, "anna")
+    assert r.status_code == 500
+    assert r.get_json() == {"error": "Most nem sikerült az elemzés. Kérlek, próbáld újra később!"}
+    assert keret(app, "anna").get_json()["remaining"] == 60
+    assert f"{modell}, " in capsys.readouterr().out
+
+
+@pytest.mark.parametrize("modell", ["gpt-4o", "gpt-6-luna"])
+def test_foto_jo_valasz_eggyel_csokkenti_a_keretet(app, szerver, ai, monkeypatch, modell):
+    monkeypatch.setattr(szerver, "FOTO_MODELL", modell)
+    mezok = {"product_name": "Tej", "packaging": "1 l", "price_single": 399,
+             "price_multi": "", "multi_condition": None, "unit_price": "399 Ft/l"}
+    ai["valasz"] = json.dumps(mezok)
+    # A 20. képnél figyelmeztetés is megy.
+    szerver.ai_naplo.insert_many([{
+        "app_user_id": "anna", "action": "analyze_image", "status": "success",
+        "timestamp": szerver.datetime.now(timezone.utc) - szerver.timedelta(days=1)}
+        for _ in range(19)])
+    r = elemez(app, "anna")
+    assert r.status_code == 200
+    assert r.get_json() == dict(mezok, remaining=40, total=60,
+                                warning="Még 40 fotód maradt a havi AI keretedből!")
+    assert keret(app, "anna").get_json()["remaining"] == 40
 
 
 # ===========================================================================
