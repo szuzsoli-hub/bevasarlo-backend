@@ -3,8 +3,9 @@
 # A gunicorn hozzáférési naplója a kérés teljes címét írja ki, a lekérdezéssel
 # együtt. A /get_list és a /list_members címében benne van a közös lista
 # kódja (family_id) és a felhasználó azonosítója (user_id), aki pedig a kettőt
-# ismeri, a listát olvashatja. Ez a modul a naplóban mindkettőből csak az
-# első 4 jelet hagyja meg:
+# ismeri, a listát olvashatja. Az /ai_quota címében a telefon azonosítója
+# (app_user_id) áll. Ez a modul a naplóban mindegyikből csak az első 4 jelet
+# hagyja meg:
 #
 #   GET /get_list?family_id=ab12cd34ef56&user_id=1098...  ->
 #   GET /get_list?family_id=ab12***&user_id=1098***
@@ -17,8 +18,8 @@ import logging
 import re
 
 # Ezeknek a lekérdezési mezőknek az értékét takarjuk ki. A név előtt nem
-# állhat betű, szám vagy aláhúzás, így pl. az "app_user_id" nem esik bele.
-KITAKART_MEZOK = ("family_id", "user_id")
+# állhat betű, szám vagy aláhúzás.
+KITAKART_MEZOK = ("family_id", "user_id", "app_user_id")
 LATHATO_JELEK = 4
 JELOLO = "***"
 
@@ -35,7 +36,7 @@ def _csere(talalat):
 
 def takar(szoveg):
     """A szövegben a family_id=… és user_id=… értékéből csak az első 4 jel
-    marad. Ami nem szöveg, azt változatlanul adja vissza."""
+    marad (az app_user_id=… is ilyen). Ami nem szöveg, azt változatlanul adja vissza."""
     if not isinstance(szoveg, str):
         return szoveg
     return _MINTA.sub(_csere, szoveg)

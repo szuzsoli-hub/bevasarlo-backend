@@ -9,6 +9,7 @@ import urllib.request
 import urllib.error
 from datetime import datetime, timezone, timedelta
 from flask import Blueprint, request, jsonify
+from vedelem import ujjlenyomat
 
 coupons_bp = Blueprint('coupons', __name__)
 
@@ -158,7 +159,7 @@ def register_coupon_routes(app, kuponok_kollekcio, revenuecat_secret_key,
                 {"code": code},
                 {"$set": {"redeemed": False, "redeemed_at": None, "redeemed_by": None}}
             )
-            print(f"❌ RevenueCat entitlement grant hiba ({app_user_id}): {hiba}")
+            print(f"❌ RevenueCat entitlement grant hiba ({ujjlenyomat(app_user_id)}): {hiba}")
             return jsonify({
                 "error": "grant_failed",
                 "message": "A kupon beváltása most nem sikerült. Kérlek próbáld újra néhány perc múlva!"

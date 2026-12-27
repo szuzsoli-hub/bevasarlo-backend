@@ -98,18 +98,20 @@ def test_utolso_tag_kilepese_megjegyzi_a_kodot(app, szerver):
     assert szerver.torolt_listak.find_one({"family_id": "ABC123"}) is not None
 
 
-def test_fioktorles_megjegyzi_a_kodot(app, szerver):
+def test_fioktorles_megjegyzi_a_kodot(app, szerver, monkeypatch):
+    monkeypatch.setattr(szerver.IGAZOLAS, "ellenoriz", lambda _: szerver.igazolas.Eredmeny(szerver.igazolas.ERVENYES, "egyedul"))
     assert feltolt(app, "ABC123", "egyedul").status_code == 200
     assert app.post("/delete_user_data", headers=FEJLEC,
-                    json={"user_id": "egyedul"}).status_code == 200
+                    json={"muvelet": "m" * 36}).status_code == 200
     assert szerver.kollekcio.find_one({"family_id": "ABC123"}) is None
     assert szerver.torolt_listak.find_one({"family_id": "ABC123"}) is not None
 
 
-def test_fioktorles_nem_jegyzi_meg_ha_masok_maradnak(app, szerver):
+def test_fioktorles_nem_jegyzi_meg_ha_masok_maradnak(app, szerver, monkeypatch):
+    monkeypatch.setattr(szerver.IGAZOLAS, "ellenoriz", lambda _: szerver.igazolas.Eredmeny(szerver.igazolas.ERVENYES, "tag"))
     kozos_lista(app)
     assert app.post("/delete_user_data", headers=FEJLEC,
-                    json={"user_id": "tag"}).status_code == 200
+                    json={"muvelet": "m" * 36}).status_code == 200
     assert szerver.kollekcio.find_one({"family_id": "ABC123"}) is not None
     assert szerver.torolt_listak.find_one({"family_id": "ABC123"}) is None
 

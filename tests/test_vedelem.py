@@ -89,7 +89,8 @@ def ora(szerver, monkeypatch):
 def app(szerver, ora):
     for g in (szerver.kollekcio, szerver.tagok_kollekcio, szerver.torolt_listak,
               szerver.kepek_kollekcio, szerver.ai_naplo, szerver.topup_tranzakciok,
-              szerver.vedelem_naplo, szerver.kuponok_kollekcio):
+              szerver.vedelem_naplo, szerver.kuponok_kollekcio,
+              szerver.db["telefonok"], szerver.db["fiok_torlesek"]):
         g.delete_many({})
     szerver.VED.torol()
     return szerver.app.test_client()
@@ -182,8 +183,11 @@ def keret(app, user, fejlec=None):
 def test_fioktorles_keresofeltetellel_nem_torol_semmit(app, szerver):
     ket_csalad(app)
     szerver.ai_naplo.insert_one({"app_user_id": "anna", "action": "analyze_image", "status": "success"})
-    r = app.post("/delete_user_data", headers=FEJLEC, json={"user_id": {"$ne": None}})
-    assert r.status_code == 400
+    fejlec = dict(FEJLEC, **{"X-TELEFON-KULCS": "k" * 36})
+    for torzs, varhato in (({"user_id": {"$ne": None}}, 400),
+                           ({"app_user_id": "anna", "muvelet": {"$ne": None}}, 400),
+                           ({"app_user_id": {"$ne": None}, "muvelet": "m" * 36}, 403)):
+        assert app.post("/delete_user_data", headers=fejlec, json=torzs).status_code == varhato
     assert szerver.kollekcio.count_documents({}) == 2
     assert szerver.tagok_kollekcio.count_documents({}) == 4
     assert szerver.ai_naplo.count_documents({}) == 1
@@ -612,7 +616,8 @@ def test_adattorles_nem_nullazza_a_havi_keretet(app, szerver, ai):
         szerver.ai_naplo.insert_one({"app_user_id": "anna", "action": "analyze_image",
                                      "status": "success",
                                      "timestamp": szerver.datetime.now(timezone.utc)})
-    assert app.post("/delete_user_data", headers=FEJLEC, json={"user_id": "anna"}).status_code == 200
+    assert app.post("/delete_user_data", headers=dict(FEJLEC, **{"X-TELEFON-KULCS": "k" * 36}),
+                    json={"app_user_id": "anna", "muvelet": "m" * 36}).status_code == 200
     assert szerver.ai_naplo.count_documents({"app_user_id": "anna"}) == 0
     assert keret(app, "anna").get_json()["remaining"] == 0
     assert elemez(app, "anna").get_json()["error"] == "quota_exhausted"
@@ -624,7 +629,8 @@ def test_adattorles_a_regi_bejegyzeseket_torli(app, szerver, ai):
                                  "status": "success", "timestamp": regi})
     szerver.ai_naplo.insert_one({"app_user_id": "anna", "action": "topup_purchase",
                                  "status": "success", "timestamp": szerver.datetime.now(timezone.utc)})
-    app.post("/delete_user_data", headers=FEJLEC, json={"user_id": "anna"})
+    app.post("/delete_user_data", headers=dict(FEJLEC, **{"X-TELEFON-KULCS": "k" * 36}),
+                    json={"app_user_id": "anna", "muvelet": "m" * 36})
     assert szerver.ai_naplo.count_documents({}) == 0
 
 
