@@ -5,6 +5,7 @@ import openai
 from openai import OpenAI
 import base64
 import json
+import pymongo
 from pymongo import MongoClient
 from pymongo.errors import DuplicateKeyError
 import urllib.request
@@ -17,6 +18,7 @@ from coupons import register_coupon_routes
 import vedelem
 from vedelem import Vedelem, szoveg, kod, nev, egesz, cim_kulcs, felhasznalo_kulcs, ujjlenyomat
 import atexit
+from contextlib import contextmanager
 import re
 import threading
 import time
@@ -227,6 +229,9 @@ try:
     # A fióktörlés után a keret miatt megmaradó, azonosító nélküli AI-bejegyzések
     # a bennük lévő "torlendo" időpontban törlődnek; a többit nem érinti.
     ai_naplo.create_index("torlendo", expireAfterSeconds=0)
+    # A képtörlés zár alatt keres ezekre; index nélkül minden kép bájtjait végigolvasná.
+    kepek_kollekcio.create_index("image_id")
+    kepek_kollekcio.create_index("feltolto")
     fiok_torlesek.create_index("ido", expireAfterSeconds=30 * 24 * 3600)
 except Exception as e:
     print(f"🚨 fióktörlés index hiba: {e}")
@@ -234,6 +239,36 @@ except Exception as e:
 # különben az egyik telefon törölhetné azt a képet, amit a másik épp menteni fog.
 # shortcut: egy folyamaton belül véd; több gunicorn workernél adatbázis-zár kell
 lista_zar = threading.Lock()
+# (legfeljebb ennyi mp várakozás a zárra, legfeljebb ennyi mp a zár alatti összes
+# adatbázis-lépésre). Időkorlát nélkül egyetlen beragadt hívás minden vásárló
+# mentését megállítaná. Az app a listánál 15, a fióktörlésnél 60 mp-ig vár, és
+# előtte a Google kulcsainak letöltése is vihet 4 mp-et.
+ZAR_IDO = {"lista": (3, 6), "fiok": (10, 20)}
+
+
+class ZarFoglalt(Exception):
+    pass
+
+
+@contextmanager
+def lista_zar_alatt(mi):
+    """Végpontra téve az egész függvény a zár alatt fut (a kérés törzsét addigra
+    az igazolas_jegyzes beolvasta, lassú telefonra tehát nem vár)."""
+    varakozas, idokeret = ZAR_IDO[mi]
+    if not lista_zar.acquire(timeout=varakozas):
+        raise ZarFoglalt
+    try:
+        with pymongo.timeout(idokeret):
+            yield
+    finally:
+        lista_zar.release()
+
+
+@app.errorhandler(ZarFoglalt)
+def zar_foglalt(_):
+    """Semmi nem íródott; az app később újrapróbálja."""
+    print("⏳ A közös zár foglalt, 503.")
+    return jsonify({"error": "try_later"}), 503
 
 # ==============================================================================
 # 🔑 GOOGLE-IGAZOLÁS (igazolas.py): egyelőre csak ellenőrzés és számlálás
@@ -1050,10 +1085,10 @@ def sync_list():
     levett = data.get('levett_kepek')
     levett = {k for k in levett[:500] if isinstance(k, str)} if isinstance(levett, list) else set()
 
-    with lista_zar:
-        return _lista_mentese(family_id, user_id, list_data, base_timestamp, levett)
+    return _lista_mentese(family_id, user_id, list_data, base_timestamp, levett)
 
 
+@lista_zar_alatt("lista")
 def _lista_mentese(family_id, user_id, list_data, base_timestamp, levett):
     """A /sync_list zár alatti része: az ütközés-ellenőrzéstől a képtörlésig."""
     regi_csalad = kollekcio.find_one({"family_id": family_id})
@@ -1226,6 +1261,7 @@ def latest_version():
 # ==============================================================================
 
 @app.route('/join_group', methods=['POST'])
+@lista_zar_alatt("lista")
 def join_group():
     data = kero_json()
     user_id = szoveg(data.get('user_id'))
@@ -1280,6 +1316,7 @@ def join_group():
     return jsonify({"status": "joined"}), 200
 
 @app.route('/leave_group', methods=['POST'])
+@lista_zar_alatt("lista")
 def leave_group():
     data = kero_json()
     user_id = szoveg(data.get('user_id'))
@@ -1389,6 +1426,7 @@ def list_members():
 
 
 @app.route('/moderate_member', methods=['POST'])
+@lista_zar_alatt("lista")
 def moderate_member():
     data = kero_json()
     family_id = kod(data.get('family_id'))
@@ -1498,10 +1536,10 @@ def delete_user_data():
     if tiltas:
         return tiltas
     igazolt = IGAZOLAS.ellenoriz(request.headers.get(igazolas.FEJLEC))
-    with lista_zar:
-        return _fiok_torlese(ujjlenyomat(muvelet), app_user_id, igazolt)
+    return _fiok_torlese(ujjlenyomat(muvelet), app_user_id, igazolt)
 
 
+@lista_zar_alatt("fiok")
 def _fiok_torlese(muvelet_id, app_user_id, igazolt):
     korabbi = fiok_torlesek.find_one({"_id": muvelet_id}) or {}
     # Kész műveletnél lejárt igazolás is elég: az azonosítót csak az app tudja.
@@ -1544,9 +1582,13 @@ def listak_es_kepek_torlese(user_id):
     megszuno = [f for f in tagsagok if not tagok_kollekcio.count_documents(
         {"family_id": f, "user_id": {"$ne": user_id}, "banned": {"$ne": True}})]
 
-    kepek = {k["image_id"] for k in kepek_kollekcio.find({"feltolto": {"$in": jelek}}, {"image_id": 1})}
+    kepek = set()
     for lista in kollekcio.find({"family_id": {"$in": megszuno}}):
         kepek |= kep_azonositok(lista.get("list_data"))
+    # Amit más töltött fel (pl. egy kilépett tag), az a privát másolatán még él.
+    kepek -= {k["image_id"] for k in kepek_kollekcio.find(
+        {"image_id": {"$in": list(kepek)}, "feltolto": {"$nin": jelek + [None]}}, {"image_id": 1})}
+    kepek |= {k["image_id"] for k in kepek_kollekcio.find({"feltolto": {"$in": jelek}}, {"image_id": 1})}
     kepek -= kozos_listan(kepek, kiveve=megszuno)
     kepek_kollekcio.delete_many({"image_id": {"$in": list(kepek)}})
     # Ami más közös listáján maradt, azon se legyen ott, ki töltötte fel.

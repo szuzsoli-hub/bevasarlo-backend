@@ -10,9 +10,12 @@
 
 import io
 import threading
+import time
 from datetime import timedelta
 
 import pytest
+from pymongo import _csot
+from pymongo.errors import ExecutionTimeout
 from test_vedelem import FEJLEC, JPEG, ai, app, ora, szerver  # noqa: F401
 
 MUVELET = "11111111-1111-4111-8111-111111111111"
@@ -118,6 +121,25 @@ class Kozbeszol:
 
 def hiba():
     raise RuntimeError("megszakadt")
+
+
+def beragad():
+    """Az adatbázis nem válaszol: a pymongo a közös időkeret végén adja fel."""
+    marad = _csot.remaining()
+    assert marad is not None, "nincs időkeret: örökre beragadna"
+    time.sleep(max(marad, 0))
+    raise ExecutionTimeout("lejárt az időkeret")
+
+
+@pytest.fixture()
+def rovid_ido(szerver, monkeypatch):
+    monkeypatch.setattr(szerver, "ZAR_IDO", {"lista": (0.1, 0.4), "fiok": (0.1, 0.4)})
+
+
+def allapot(szerver):
+    """Az adatbázis teljes tartalma (a képek bájtjai nélkül)."""
+    return {gy: sorted(map(str, szerver.db[gy].find({}, {"image_data": 0})))
+            for gy in sorted(szerver.db.list_collection_names())}
 
 
 # ---------------------------------------------------------------------------
@@ -485,6 +507,132 @@ def test_a_telefonkulcs_nem_kerul_naploba_es_adatbazisba(app, szerver, capsys):
     adatok = "".join(str(list(szerver.db[gy].find())) for gy in szerver.db.list_collection_names())
     for titok in ("t1".ljust(36, "k"), "tolvaj".ljust(36, "k"), MUVELET):
         assert titok not in kimenet.out + kimenet.err + adatok
+
+
+def test_mas_feltolto_fotoja_megmarad(app, szerver):
+    """Béla kilépett, a listát privátként megtartotta; Anna az utolsó tag."""
+    belae, annae, regi = kep(app, "bela"), kep(app, "anna"), kep(app)
+    ment(app, "AAAAAA", {"1": belae, "2": annae, "3": regi})
+    belep(app, "AAAAAA", "bela")
+    assert kilep(app, "AAAAAA", "bela") == "left"
+    assert torol_fiok(app, "anna", "t1").get_json()["status"] == "deleted"
+    assert szerver.kollekcio.count_documents({}) == 0
+    assert el(app, belae) and not el(app, annae) and not el(app, regi)
+    # Béla a saját fiókját törölve a sajátját is törli.
+    torol_fiok(app, "bela", "t2", muvelet="2" * 36)
+    assert not el(app, belae)
+
+
+# ---------------------------------------------------------------------------
+# A közös zár és az időkorlát
+# ---------------------------------------------------------------------------
+
+def zarolt_hivasok():
+    return [("/sync_list", torzs("AAAAAA", {}, torolt=["1"])),
+            ("/join_group", {"family_id": "AAAAAA", "user_id": "cili", "user_name": "cili", "timestamp": 1}),
+            ("/moderate_member", {"family_id": "AAAAAA", "requester_id": "anna",
+                                  "target_user_id": "bela", "banned": True}),
+            ("/leave_group", {"family_id": "AAAAAA", "user_id": "bela"}),
+            ("/delete_user_data", {"app_user_id": "t1", "muvelet": MUVELET})]
+
+
+def test_foglalt_zarnal_503_es_semmi_nem_irodik(app, szerver, rovid_ido):
+    ment(app, "AAAAAA", {"1": kep(app, "anna", "t1")})
+    belep(app, "AAAAAA", "bela")
+    elotte = allapot(szerver)
+    with szerver.lista_zar:
+        for cim, adat in zarolt_hivasok():
+            r = app.post(cim, headers=fej("anna", "t1"), json=adat)
+            assert (r.status_code, r.get_json()) == (503, {"error": "try_later"}), cim
+    assert allapot(szerver) == elotte
+    for cim, adat in zarolt_hivasok():
+        assert app.post(cim, headers=fej("anna", "t1"), json=adat).status_code == 200, cim
+
+
+@pytest.mark.parametrize("sorszam,gyujtemeny,muvelet", [
+    (0, "kollekcio", "update_one"), (1, "tagok_kollekcio", "update_one"),
+    (2, "tagok_kollekcio", "update_one"), (3, "tagok_kollekcio", "delete_one"),
+    (4, "kollekcio", "delete_one")])
+def test_beragadt_hivas_utan_masok_mentese_tovabbmegy(app, szerver, rovid_ido, monkeypatch,
+                                                      sorszam, gyujtemeny, muvelet):
+    k = kep(app)
+    ment(app, "AAAAAA", {"1": k})
+    belep(app, "AAAAAA", "bela")
+    cim, adat = zarolt_hivasok()[sorszam]
+    if cim == "/delete_user_data":
+        kilep(app, "AAAAAA", "bela")
+    with monkeypatch.context() as m:
+        m.setattr(szerver, gyujtemeny, Kozbeszol(getattr(szerver, gyujtemeny), muvelet, beragad))
+        kezdet = time.monotonic()
+        assert app.post(cim, headers=fej("anna", "t1"), json=adat).status_code == 500
+        assert time.monotonic() - kezdet < 2
+    ment(app, "BBBBBB", {"5": None}, user="dani")
+    # Az ismétlés befejezi.
+    assert app.post(cim, headers=fej("anna", "t1"), json=adat).status_code == 200
+
+
+def test_beragadt_keptorles_nem_rontja_el_a_mentest(app, szerver, rovid_ido, monkeypatch):
+    k = kep(app)
+    ment(app, "AAAAAA", {"1": k})
+    monkeypatch.setattr(szerver, "kepek_kollekcio", Kozbeszol(szerver.kepek_kollekcio, "delete_many", beragad))
+    ment(app, "AAAAAA", {}, torolt=["1"])
+    ment(app, "BBBBBB", {"5": None}, user="dani")
+
+
+@pytest.mark.parametrize("gyujtemeny,muvelet", [
+    ("kepek_kollekcio", "delete_many"), ("kollekcio", "delete_one"),
+    ("tagok_kollekcio", "delete_many"), ("ai_naplo", "delete_many")])
+def test_idotullepes_a_fioktorlesben_az_ismetles_befejezi(app, szerver, rovid_ido, monkeypatch,
+                                                          gyujtemeny, muvelet):
+    k = kep(app, "anna", "t1")
+    ment(app, "AAAAAA", {"1": k})
+    with monkeypatch.context() as m:
+        m.setattr(szerver, gyujtemeny, Kozbeszol(getattr(szerver, gyujtemeny), muvelet, beragad))
+        assert torol_fiok(app, "anna", "t1").status_code == 500
+    assert torol_fiok(app, "anna", "t1").get_json() == {"status": "deleted", "google": True}
+    assert not el(app, k)
+    assert szerver.kollekcio.count_documents({}) == szerver.tagok_kollekcio.count_documents({}) == 0
+
+
+def test_az_idokorlatok_az_app_varakozasan_belul_vannak(szerver):
+    kulcsletoltes = szerver.igazolas.LETOLTES_IDOKORLAT
+    assert sum(szerver.ZAR_IDO["lista"]) + kulcsletoltes < 15
+    assert sum(szerver.ZAR_IDO["fiok"]) + kulcsletoltes < 60
+
+
+# ---------------------------------------------------------------------------
+# Belépés, kilépés, tiltás: a válaszok változatlanok (a mai kódon is zöld)
+# ---------------------------------------------------------------------------
+
+def test_belepes_kilepes_tiltas_valaszai(app):
+    def hiv(cim, **adat):
+        r = app.post(cim, headers=FEJLEC, json=adat)
+        return r.status_code, r.get_json()
+    ment(app, "AAAAAA", {"1": None})
+    tag = {"family_id": "AAAAAA", "user_id": "bela", "user_name": "Béla", "timestamp": 1}
+    tilt = {"family_id": "AAAAAA", "requester_id": "anna", "target_user_id": "bela"}
+    nincs = {"error": "Ehhez a kódhoz nem tartozik lista.", "exists": False}
+
+    assert hiv("/join_group", family_id="AAAAAA") == (400, {"error": "Hiányzó azonosító!"})
+    assert hiv("/join_group", **dict(tag, family_id="x")) == (404, nincs)
+    assert hiv("/join_group", **dict(tag, family_id="CCCCCC")) == (404, nincs)
+    assert hiv("/join_group", **tag) == (200, {"status": "joined"})
+    assert hiv("/moderate_member", **tilt) == (400, {"error": "Hiányzó paraméter"})
+    assert hiv("/moderate_member", **dict(tilt, banned=True)) == (200, {"status": "ok", "banned": True})
+    assert hiv("/join_group", **tag) == (403, {"error": "Ki lettél tiltva erről a listáról.", "banned": True})
+    assert hiv("/moderate_member", **dict(tilt, banned=False)) == (200, {"status": "ok", "banned": False})
+    assert hiv("/moderate_member", **dict(tilt, requester_id="bela", banned=True)) == (
+        403, {"error": "Csak az Alapító tilthat ki/engedhet vissza tagot."})
+    assert hiv("/moderate_member", **dict(tilt, target_user_id="anna", banned=True)) == (
+        400, {"error": "Az Alapítót nem lehet kitiltani."})
+    assert hiv("/moderate_member", **dict(tilt, target_user_id="cili", banned=True)) == (
+        404, {"error": "Ez a felhasználó nem tagja a listának."})
+    assert hiv("/moderate_member", **dict(tilt, family_id="CCCCCC", banned=True)) == (
+        404, {"error": "Nincs ilyen lista", "exists": False})
+    assert hiv("/leave_group", user_id="bela") == (200, {"status": "left"})
+    assert hiv("/leave_group", family_id="AAAAAA", user_id="cili") == (200, {"status": "left"})
+    assert hiv("/leave_group", family_id="AAAAAA", user_id="bela") == (200, {"status": "left"})
+    assert hiv("/leave_group", family_id="AAAAAA", user_id="anna") == (200, {"status": "owner_dissolved"})
 
 
 # ---------------------------------------------------------------------------
