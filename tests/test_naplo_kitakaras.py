@@ -49,6 +49,8 @@ USER = "109876543210987654321"
     # idézőjelek között (a gunicorn alapformátuma így írja a kérés sorát)
     (f'"GET /get_list?family_id={KOD}&user_id={USER} HTTP/1.1" 200 512',
      '"GET /get_list?family_id=ab12***&user_id=1098*** HTTP/1.1" 200 512'),
+    ("GET /ai_quota?app_user_id=%24RCAnonymousID%3Aabcdef123456 HTTP/1.1",
+     "GET /ai_quota?app_user_id=%24R*** HTTP/1.1"),
     # százalékkal kódolt érték: az is csak 4 jel
     ("/get_list?family_id=%C3%A1rv%C3%ADzt%C5%B1r%C5%91",
      "/get_list?family_id=%C3%***"),
@@ -59,7 +61,6 @@ def test_takar_kitakarja_a_kodot_es_az_azonositot(be, ki):
 
 @pytest.mark.parametrize("szoveg", [
     "GET /latest_version HTTP/1.1",
-    "GET /ai_quota?app_user_id=$RCAnonymousID:abcdef123456 HTTP/1.1",
     "GET /get_list?family_id=&user_id= HTTP/1.1",
     "GET /socket.io/?EIO=4&transport=polling&t=abc HTTP/1.1",
     "user_idx=nem-mezo",

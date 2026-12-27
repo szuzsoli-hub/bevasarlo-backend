@@ -5,6 +5,7 @@ import openai
 from openai import OpenAI
 import base64
 import json
+import pymongo
 from pymongo import MongoClient
 from pymongo.errors import DuplicateKeyError
 import urllib.request
@@ -17,6 +18,9 @@ from coupons import register_coupon_routes
 import vedelem
 from vedelem import Vedelem, szoveg, kod, nev, egesz, cim_kulcs, felhasznalo_kulcs, ujjlenyomat
 import atexit
+from contextlib import contextmanager
+import re
+import threading
 import time
 import igazolas
 
@@ -216,6 +220,55 @@ try:
     vedelem_naplo.create_index("ido", expireAfterSeconds=30 * 24 * 3600)
 except Exception as e:
     print(f"🚨 vedelem_naplo index hiba: {e}")
+# Melyik telefon (RevenueCat-azonosító) milyen titkos kulccsal jelentkezett be
+# először; mindkettő ujjlenyomat, lásd telefon_igazolt().
+telefonok = db["telefonok"]
+# A fióktörlések eredménye, hogy elveszett válasz után újra lehessen kérdezni.
+fiok_torlesek = db["fiok_torlesek"]
+try:
+    # A fióktörlés után a keret miatt megmaradó, azonosító nélküli AI-bejegyzések
+    # a bennük lévő "torlendo" időpontban törlődnek; a többit nem érinti.
+    ai_naplo.create_index("torlendo", expireAfterSeconds=0)
+    # A képtörlés zár alatt keres ezekre; index nélkül minden kép bájtjait végigolvasná.
+    kepek_kollekcio.create_index("image_id")
+    kepek_kollekcio.create_index("feltolto")
+    fiok_torlesek.create_index("ido", expireAfterSeconds=30 * 24 * 3600)
+except Exception as e:
+    print(f"🚨 fióktörlés index hiba: {e}")
+# A közös listák mentése és a képtörlés egyszerre csak egy kérésben futhat,
+# különben az egyik telefon törölhetné azt a képet, amit a másik épp menteni fog.
+# shortcut: egy folyamaton belül véd; több gunicorn workernél adatbázis-zár kell
+lista_zar = threading.Lock()
+# (legfeljebb ennyi mp várakozás a zárra, legfeljebb ennyi mp a zár alatti összes
+# adatbázis-lépésre). Időkorlát nélkül egyetlen beragadt hívás minden vásárló
+# mentését megállítaná. Az app a listánál 15, a fióktörlésnél 60 mp-ig vár, és
+# előtte a Google kulcsainak letöltése is vihet 4 mp-et.
+ZAR_IDO = {"lista": (3, 6), "fiok": (10, 20)}
+
+
+class ZarFoglalt(Exception):
+    pass
+
+
+@contextmanager
+def lista_zar_alatt(mi):
+    """Végpontra téve az egész függvény a zár alatt fut (a kérés törzsét addigra
+    az igazolas_jegyzes beolvasta, lassú telefonra tehát nem vár)."""
+    varakozas, idokeret = ZAR_IDO[mi]
+    if not lista_zar.acquire(timeout=varakozas):
+        raise ZarFoglalt
+    try:
+        with pymongo.timeout(idokeret):
+            yield
+    finally:
+        lista_zar.release()
+
+
+@app.errorhandler(ZarFoglalt)
+def zar_foglalt(_):
+    """Semmi nem íródott; az app később újrapróbálja."""
+    print("⏳ A közös zár foglalt, 503.")
+    return jsonify({"error": "try_later"}), 503
 
 # ==============================================================================
 # 🔑 GOOGLE-IGAZOLÁS (igazolas.py): egyelőre csak ellenőrzés és számlálás
@@ -251,6 +304,28 @@ IGAZOLT_VEGPONTOK = {
     '/redeem_coupon': None,
     '/topup_credits': None,
 }
+
+
+def google_jel(sub):
+    return "g:" + ujjlenyomat(sub)
+
+
+def telefon_kulcsa():
+    """A telefon titkos kulcsának ujjlenyomata, vagy None (a régi app nem küldi)."""
+    kulcs = szoveg(request.headers.get("X-TELEFON-KULCS"), 64)
+    return "t:" + ujjlenyomat(kulcs) if kulcs and len(kulcs) >= 32 else None
+
+
+def telefon_igazolt(app_user_id):
+    """True, ha a kérés a telefon saját kulcsával jött. A RevenueCat-azonosító
+    nem titok (az app támogatási azonosítóként kiírja), ezért kell a kulcs.
+    Az elsőként jelentkező kulcsot jegyezzük meg."""
+    kulcs = telefon_kulcsa()
+    if not app_user_id or not kulcs:
+        return False
+    telefonok.update_one({"_id": ujjlenyomat(app_user_id)},
+                         {"$setOnInsert": {"kulcs": kulcs}}, upsert=True)
+    return telefonok.find_one({"_id": ujjlenyomat(app_user_id)})["kulcs"] == kulcs
 
 
 @app.before_request
@@ -514,6 +589,7 @@ def ai_quota():
     tiltas = ai_korlat(app_user_id)
     if tiltas:
         return tiltas
+    telefon_igazolt(app_user_id)  # az első kulcs bejegyzése
     try:
         is_pro, extra_quota, kulcsok = revenuecat_lekerdez(app_user_id)
     except RevenueCatUnavailable:
@@ -537,6 +613,7 @@ def analyze_image():
     tiltas = ai_korlat(app_user_id)
     if tiltas:
         return tiltas
+    telefon_igazolt(app_user_id)  # az első kulcs bejegyzése
 
     # Egy azonosítóval egyszerre egy elemzés fut. Enélkül sok, egyszerre
     # beküldött kép mind átjutna az 5/perc és a havi keret ellenőrzésén,
@@ -748,11 +825,17 @@ def upload_image():
 
     image_id = str(uuid.uuid4())
 
+    # Ki töltötte fel (ujjlenyomat): a fióktörlés ebből tudja, mi az övé.
+    telefon_igazolt(szoveg(request.form.get('app_user_id')))
+    igazolt = IGAZOLAS.ellenoriz(request.headers.get(igazolas.FEJLEC))
+    feltolto = google_jel(igazolt.sub) if igazolt.allapot == igazolas.ERVENYES else telefon_kulcsa()
+
     kepek_kollekcio.insert_one({
         "image_id": image_id,
         "image_data": image_data,
         "content_type": tipus,
-        "created_at": datetime.now(timezone.utc)
+        "created_at": datetime.now(timezone.utc),
+        **({"feltolto": feltolto} if feltolto else {})
     })
 
     host_url = request.host_url.rstrip('/')
@@ -779,7 +862,7 @@ def get_image(image_id):
         response.headers['Content-Disposition'] = 'attachment'
     response.headers['X-Content-Type-Options'] = 'nosniff'
     response.headers['Content-Security-Policy'] = "default-src 'none'; sandbox"
-    response.headers['Cache-Control'] = 'public, max-age=2592000'
+    response.headers['Cache-Control'] = 'no-store'
     return response
 
 # ==============================================================================
@@ -864,17 +947,73 @@ def lista_hibaja(list_data):
     return None
 
 
+KEP_CIM = re.compile(r"/get_image/([\w-]{1,64})")
+
+
 def kep_azonositok(list_data):
-    """A listában hivatkozott, nálunk tárolt képek azonosítói."""
+    """A listában hivatkozott, nálunk tárolt képek azonosítói. A tétel
+    egységében vannak: "db:::https://…", a régi appnál "db@@@https://…"."""
     azonositok = set()
     items = list_data.get("items") if isinstance(list_data, dict) else None
     for item in items if isinstance(items, list) else []:
         unit = item.get("unit", "") if isinstance(item, dict) else ""
-        if isinstance(unit, str) and ":::" in unit:
-            link = unit.split(":::")[1]
-            if "/get_image/" in link:
-                azonositok.add(link.split("/")[-1])
+        if isinstance(unit, str):
+            azonositok.update(KEP_CIM.findall(unit))
     return azonositok
+
+
+def kozos_listan(kepek, kiveve=()):
+    """A kepek közül azok, amelyek a kiveve listákon kívül rajta vannak egy
+    közös listán."""
+    if not kepek:
+        return set()
+    # shortcut: minden fotós listát végignéz; több ezer listánál index kell
+    talalt = set()
+    for lista in kollekcio.find({"list_data.items.unit": {"$regex": "/get_image/"},
+                                 "family_id": {"$nin": list(kiveve)}},
+                                {"list_data.items.unit": 1}):
+        talalt |= kep_azonositok(lista.get("list_data"))
+    return kepek & talalt
+
+
+def lekerult_kepek(regi, uj, levett):
+    """A mentéssel a listáról lekerült képek: (törölhető, áthelyezett, jel
+    nélküli). Törölhető, amelyiknek a tételét törölték, vagy amelyikről az app
+    külön jelezte (levett), hogy levették vagy kicserélték. A többi marad: az
+    1.0.83 hálózati hibánál is leveszi a kép címét a tételről."""
+    maradt = kep_azonositok(uj)
+    tetelek = {t["id"] for t in uj.get("items", []) if isinstance(t.get("id"), str)}
+    torolt_tetelek = uj.get("_deletedIds") if isinstance(uj.get("_deletedIds"), list) else []
+    athelyezett_tetelek = uj.get("movedItems") if isinstance(uj.get("movedItems"), dict) else {}
+    torolheto, athelyezett, jel_nelkul = set(), set(), set()
+    for tetel in regi.get("items", []):
+        kepek = kep_azonositok({"items": [tetel]}) - maradt
+        if not kepek:
+            continue
+        if tetel.get("id") in athelyezett_tetelek:
+            athelyezett |= kepek
+        elif tetel.get("id") in tetelek:
+            torolheto |= kepek & levett
+            jel_nelkul |= kepek - levett
+        elif tetel.get("id") in torolt_tetelek:
+            torolheto |= kepek
+        else:
+            jel_nelkul |= kepek
+    return torolheto - athelyezett - jel_nelkul, athelyezett, jel_nelkul
+
+
+def lekerult_kepek_torlese(regi, uj, levett):
+    """A lista sikeres mentése UTÁN hívandó; hibája a mentést nem érinti."""
+    try:
+        torolheto, athelyezett, jel_nelkul = lekerult_kepek(regi or {}, uj, levett)
+        torolheto -= kozos_listan(torolheto)
+        if torolheto:
+            kepek_kollekcio.delete_many({"image_id": {"$in": list(torolheto)}})
+        if torolheto or athelyezett or jel_nelkul:
+            print(f"🖼️ Lekerült képek: törölt {len(torolheto)}, "
+                  f"áthelyezett {len(athelyezett)}, jel nélkül {len(jel_nelkul)}")
+    except Exception as e:
+        print(f"🚨 Képtörlési hiba a mentés után: {type(e).__name__}")
 
 
 def aktiv_tagok_szama(family_id):
@@ -942,6 +1081,16 @@ def sync_list():
     if tiltas:
         return tiltas
 
+    # Az új app jelzi, melyik fotót vették le vagy cserélték ki szándékosan.
+    levett = data.get('levett_kepek')
+    levett = {k for k in levett[:500] if isinstance(k, str)} if isinstance(levett, list) else set()
+
+    return _lista_mentese(family_id, user_id, list_data, base_timestamp, levett)
+
+
+@lista_zar_alatt("lista")
+def _lista_mentese(family_id, user_id, list_data, base_timestamp, levett):
+    """A /sync_list zár alatti része: az ütközés-ellenőrzéstől a képtörlésig."""
     regi_csalad = kollekcio.find_one({"family_id": family_id})
 
     # Új közös lista: óránként legfeljebb ennyi címenként és felhasználónként.
@@ -989,14 +1138,6 @@ def sync_list():
                 "member_count": conflict_member_count
             }), 409
 
-    try:
-        if regi_csalad and "list_data" in regi_csalad:
-            torlendo_kepek = kep_azonositok(regi_csalad["list_data"]) - kep_azonositok(list_data)
-            for kep_id in torlendo_kepek:
-                kepek_kollekcio.delete_one({"image_id": kep_id})
-    except Exception as e:
-        pass
-
     # A szerver saját, aktuális ideje — SOHA nem a kliens órája.
     server_timestamp = int(datetime.now(timezone.utc).timestamp() * 1000)
 
@@ -1012,6 +1153,9 @@ def sync_list():
         {"$setOnInsert": {"user_name": "Alapító", "joined_at": server_timestamp, "banned": False}},
         upsert=True
     )
+
+    if regi_csalad:
+        lekerult_kepek_torlese(regi_csalad.get("list_data"), list_data, levett)
 
     socketio.emit('list_updated', {"family_id": family_id, "timestamp": server_timestamp}, room=family_id)
     return jsonify({"status": "success", "timestamp": server_timestamp}), 200
@@ -1093,7 +1237,9 @@ def get_list():
         "member_count": member_count,
         # Csak a tag kapja meg (lásd a tagsag_tiltva fölötti megjegyzést).
         "owner_id": owner_id if user_id else None,
-        "owner_name": owner_name
+        "owner_name": owner_name,
+        # false: az alapító törölte a fiókját, a listának nincs kezelője.
+        "has_owner": bool(owner_id)
     }), 200
 
 # ==============================================================================
@@ -1115,6 +1261,7 @@ def latest_version():
 # ==============================================================================
 
 @app.route('/join_group', methods=['POST'])
+@lista_zar_alatt("lista")
 def join_group():
     data = kero_json()
     user_id = szoveg(data.get('user_id'))
@@ -1169,6 +1316,7 @@ def join_group():
     return jsonify({"status": "joined"}), 200
 
 @app.route('/leave_group', methods=['POST'])
+@lista_zar_alatt("lista")
 def leave_group():
     data = kero_json()
     user_id = szoveg(data.get('user_id'))
@@ -1192,13 +1340,8 @@ def leave_group():
     csalad = kollekcio.find_one({"family_id": family_id})
 
     if csalad and csalad.get("owner_id") == user_id:
+        # A fotók maradnak: a lista mindenkinél privátként él tovább.
         lista_torolve_jelol(family_id)
-        try:
-            for kep_id in kep_azonositok(csalad.get("list_data")):
-                kepek_kollekcio.delete_one({"image_id": kep_id})
-        except Exception:
-            pass
-
         tagok_kollekcio.delete_many({"family_id": family_id})
         kollekcio.delete_one({"family_id": family_id})
 
@@ -1283,6 +1426,7 @@ def list_members():
 
 
 @app.route('/moderate_member', methods=['POST'])
+@lista_zar_alatt("lista")
 def moderate_member():
     data = kero_json()
     family_id = kod(data.get('family_id'))
@@ -1379,52 +1523,113 @@ def topup_credits():
 # ==============================================================================
 @app.route('/delete_user_data', methods=['POST'])
 def delete_user_data():
+    """A Google-azonosító CSAK az igazolásból jöhet, a telefoné csak a saját
+    kulcsával számít. A hívás ismételhető: a "muvelet" azonosítót az app az első
+    hívás előtt elteszi, és ugyanazzal újra kérdezve megtudja az eredményt.
+    A pontos szerződés: APP_FIOKTORLES_HIVAS.md (bevasarlo-akciok, gp-jegyzet)."""
     data = kero_json()
-    user_id = szoveg(data.get('user_id'))
-
-    if not user_id:
-        return jsonify({"error": "Hiányzó user_id"}), 400
-    tiltas = felhasznalo_korlat(user_id)
+    muvelet = szoveg(data.get('muvelet'), 64)
+    if not muvelet or len(muvelet) < 32:
+        return hibas()
+    app_user_id = szoveg(data.get('app_user_id'))
+    tiltas = felhasznalo_korlat(app_user_id or muvelet)
     if tiltas:
         return tiltas
+    igazolt = IGAZOLAS.ellenoriz(request.headers.get(igazolas.FEJLEC))
+    return _fiok_torlese(ujjlenyomat(muvelet), app_user_id, igazolt)
 
-    # 1. AI napló törlése (+ a feldolgozott top-up tranzakciók). Kivétel: az
-    # utolsó 30 nap elemzett képei azonosító NÉLKÜL maradnak (csak a keret
-    # ujjlenyomata marad), különben a törléssel a havi keret elölről
-    # kezdődne. 30 nap után már nem számítanak.
-    hatar = datetime.now(timezone.utc) - timedelta(days=31)
-    sajat_kulcs = "id:" + ujjlenyomat(user_id)
+
+@lista_zar_alatt("fiok")
+def _fiok_torlese(muvelet_id, app_user_id, igazolt):
+    korabbi = fiok_torlesek.find_one({"_id": muvelet_id}) or {}
+    # Kész műveletnél lejárt igazolás is elég: az azonosítót csak az app tudja.
+    if korabbi.get("eredmeny"):
+        return jsonify(korabbi["eredmeny"]), 200
+
+    if igazolt.allapot == igazolas.NEM_ELLENORIZHETO:
+        return jsonify({"error": "try_later"}), 503
+    google = igazolt.sub if igazolt.allapot == igazolas.ERVENYES else None
+    if not google and (igazolt.allapot != igazolas.NINCS or korabbi.get("google")):
+        return jsonify({"error": "login_required"}), 401
+    if google and korabbi.get("google") not in (None, ujjlenyomat(google)):
+        return jsonify({"error": "other_account"}), 409
+    sajat_telefon = telefon_igazolt(app_user_id)
+    if not google and not sajat_telefon:
+        return jsonify({"error": "not_verified"}), 403
+
+    fiok_torlesek.update_one(
+        {"_id": muvelet_id},
+        {"$set": {"google": ujjlenyomat(google) if google else None},
+         "$setOnInsert": {"ido": datetime.now(timezone.utc)}}, upsert=True)
+
+    listak_es_kepek_torlese(google)
+    if sajat_telefon:
+        telefon_adatai_torlese(app_user_id)
+
+    eredmeny = {"status": "deleted" if sajat_telefon else "partial", "google": bool(google)}
+    fiok_torlesek.update_one({"_id": muvelet_id},
+                             {"$set": {"eredmeny": eredmeny}, "$unset": {"google": ""}})
+    print(f"🗑️ GDPR törlés elvégezve: {eredmeny['status']}")
+    return jsonify(eredmeny), 200
+
+
+def listak_es_kepek_torlese(user_id):
+    """A Google-fiók közös listái, és a kérő feltöltött képei. Bárhol szakad
+    meg, az ismétlés befejezi: előbb a képek, aztán a listák, végül a tagság."""
+    jelek = [j for j in (user_id and google_jel(user_id), telefon_kulcsa()) if j]
+    tagsagok = {t["family_id"] for t in tagok_kollekcio.find({"user_id": user_id})} if user_id else set()
+    # Az a lista szűnik meg, amelyen nincs más aktív tag (a kitiltott nem az).
+    megszuno = [f for f in tagsagok if not tagok_kollekcio.count_documents(
+        {"family_id": f, "user_id": {"$ne": user_id}, "banned": {"$ne": True}})]
+
+    kepek = set()
+    for lista in kollekcio.find({"family_id": {"$in": megszuno}}):
+        kepek |= kep_azonositok(lista.get("list_data"))
+    # Amit más töltött fel (pl. egy kilépett tag), az a privát másolatán még él.
+    kepek -= {k["image_id"] for k in kepek_kollekcio.find(
+        {"image_id": {"$in": list(kepek)}, "feltolto": {"$nin": jelek + [None]}}, {"image_id": 1})}
+    kepek |= {k["image_id"] for k in kepek_kollekcio.find({"feltolto": {"$in": jelek}}, {"image_id": 1})}
+    kepek -= kozos_listan(kepek, kiveve=megszuno)
+    kepek_kollekcio.delete_many({"image_id": {"$in": list(kepek)}})
+    # Ami más közös listáján maradt, azon se legyen ott, ki töltötte fel.
+    kepek_kollekcio.update_many({"feltolto": {"$in": jelek}}, {"$unset": {"feltolto": ""}})
+
+    for family_id in megszuno:
+        lista_torolve_jelol(family_id)
+        kollekcio.delete_one({"family_id": family_id})
+        socketio.emit('group_deleted', {"family_id": family_id}, room=family_id)
+        tagok_kollekcio.delete_many({"family_id": family_id})
+    if not user_id:
+        return
+    # A többiek listája él tovább, alapító nélkül (/get_list: has_owner).
+    kollekcio.update_many({"owner_id": user_id}, {"$set": {"owner_id": None}})
+    tagok_kollekcio.delete_many({"user_id": user_id})
+    for family_id in tagsagok.difference(megszuno):
+        socketio.emit('list_updated', {"family_id": family_id}, room=family_id)
+
+
+def telefon_adatai_torlese(app_user_id):
+    """A RevenueCat-azonosítóhoz kötött adatok (AI-napló, +20 képek, kupon)."""
+    # Az utolsó 30 nap elemzett képei azonosító NÉLKÜL maradnak (csak a keret
+    # ujjlenyomata), különben a törléssel a havi keret elölről kezdődne. A
+    # torlendo indexe 31 nap múlva ezeket is törli.
+    most = datetime.now(timezone.utc)
+    sajat_kulcs = "id:" + ujjlenyomat(app_user_id)
     for bejegyzes in ai_naplo.find(
-            {"app_user_id": user_id, "action": "analyze_image", "status": "success",
-             "timestamp": {"$gte": hatar}},
+            {"app_user_id": app_user_id, "action": "analyze_image", "status": "success",
+             "timestamp": {"$gte": most - timedelta(days=31)}},
             {"_id": 1, "keret_kulcsok": 1}):
         kulcsok = bejegyzes.get("keret_kulcsok")
         if not isinstance(kulcsok, list) or not kulcsok:
             kulcsok = [sajat_kulcs]
         ai_naplo.update_one({"_id": bejegyzes["_id"]},
-                            {"$set": {"keret_kulcsok": kulcsok}, "$unset": {"app_user_id": ""}})
-    ai_naplo.delete_many({"app_user_id": user_id})
-    topup_tranzakciok.delete_many({"app_user_id": user_id})
-
-    # 2. Minden csoportból kiléptetés + üres csoportok törlése
-    user_groups = list(tagok_kollekcio.find({"user_id": user_id}))
-    for group in user_groups:
-        family_id = group.get("family_id")
-        tagok_kollekcio.delete_one({"family_id": family_id, "user_id": user_id})
-
-        maradek = tagok_kollekcio.count_documents({"family_id": family_id})
-        if maradek == 0:
-            lista_torolve_jelol(family_id)
-            # Ha ő volt az utolsó tag, a lista és a képek is törlődnek
-            lista_dok = kollekcio.find_one({"family_id": family_id})
-            if lista_dok:
-                for kep_id in kep_azonositok(lista_dok.get("list_data")):
-                    kepek_kollekcio.delete_one({"image_id": kep_id})
-            kollekcio.delete_one({"family_id": family_id})
-            socketio.emit('group_deleted', {"family_id": family_id}, room=family_id)
-
-    print(f"🗑️ GDPR törlés elvégezve: {ujjlenyomat(user_id)}")
-    return jsonify({"status": "deleted", "message": "Minden adat törölve"}), 200
+                            {"$set": {"keret_kulcsok": kulcsok, "torlendo": most + timedelta(days=31)},
+                             "$unset": {"app_user_id": ""}})
+    ai_naplo.delete_many({"app_user_id": app_user_id})
+    topup_tranzakciok.delete_many({"app_user_id": app_user_id})
+    # A beváltás ténye marad (a kód ne legyen újra beváltható), a személy nem.
+    kuponok_kollekcio.update_many({"redeemed_by": app_user_id}, {"$set": {"redeemed_by": None}})
+    telefonok.delete_one({"_id": ujjlenyomat(app_user_id)})
 
 
 # ==============================================================================
