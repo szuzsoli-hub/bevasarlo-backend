@@ -498,7 +498,7 @@ def test_tul_sok_uj_lista_cimenkent(app):
 
 
 def test_tul_sok_kepfeltoltes_cimenkent(app, ora):
-    for i in range(30):
+    for i in range(100):
         assert feltolt_kepet(app, JPEG, fejlec=cimrol(4)).status_code == 200
         ora[0] += 10
     assert feltolt_kepet(app, JPEG, fejlec=cimrol(4)).status_code == 429

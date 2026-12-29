@@ -802,6 +802,9 @@ def kep_tipusa(adat):
     return None
 
 
+KEP_AZONOSITO = re.compile(r"[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}")
+
+
 @app.route('/upload_image', methods=['POST'])
 def upload_image():
     tiltas = cim_korlat("ip_kep_ora", "ip_kep_nap")
@@ -823,20 +826,29 @@ def upload_image():
     if not tipus:
         return jsonify({"error": "Ez a fájl nem kép."}), 400
 
-    image_id = str(uuid.uuid4())
+    # Az új app maga adja a kép azonosítóját (a fájl a telefonján már ezen a néven
+    # van), a régi nem küld ilyet.
+    image_id = request.form.get('image_id')
+    if image_id is None:
+        image_id = str(uuid.uuid4())
+    elif not KEP_AZONOSITO.fullmatch(image_id):
+        return hibas("Hibás képazonosító.")
 
     # Ki töltötte fel (ujjlenyomat): a fióktörlés ebből tudja, mi az övé.
     telefon_igazolt(szoveg(request.form.get('app_user_id')))
     igazolt = IGAZOLAS.ellenoriz(request.headers.get(igazolas.FEJLEC))
     feltolto = google_jel(igazolt.sub) if igazolt.allapot == igazolas.ERVENYES else telefon_kulcsa()
 
-    kepek_kollekcio.insert_one({
-        "image_id": image_id,
+    # Meglévő képet soha nem ír felül. Ugyanannak az újraküldése siker: az app
+    # elveszett válasz után nem tudja, hogy felment-e.
+    uj = kepek_kollekcio.update_one({"image_id": image_id}, {"$setOnInsert": {
         "image_data": image_data,
         "content_type": tipus,
         "created_at": datetime.now(timezone.utc),
         **({"feltolto": feltolto} if feltolto else {})
-    })
+    }}, upsert=True).upserted_id is not None
+    if not uj and not kepek_kollekcio.count_documents({"image_id": image_id, "image_data": image_data}):
+        return jsonify({"error": "Ezen az azonosítón már más kép van."}), 409
 
     host_url = request.host_url.rstrip('/')
     image_url = f"{host_url}/get_image/{image_id}"
@@ -1002,10 +1014,12 @@ def lekerult_kepek(regi, uj, levett):
     return torolheto - athelyezett - jel_nelkul, athelyezett, jel_nelkul
 
 
-def lekerult_kepek_torlese(regi, uj, levett):
-    """A lista sikeres mentése UTÁN hívandó; hibája a mentést nem érinti."""
+def lekerult_kepek_torlese(regi, uj, levett, privat):
+    """A lista sikeres mentése UTÁN hívandó; hibája a mentést nem érinti.
+    privat: a mentő app szerint privát listára tett képek, a fájljuk nála megvan."""
     try:
         torolheto, athelyezett, jel_nelkul = lekerult_kepek(regi or {}, uj, levett)
+        torolheto |= (athelyezett & privat) - jel_nelkul
         torolheto -= kozos_listan(torolheto)
         if torolheto:
             kepek_kollekcio.delete_many({"image_id": {"$in": list(torolheto)}})
@@ -1014,6 +1028,20 @@ def lekerult_kepek_torlese(regi, uj, levett):
                   f"áthelyezett {len(athelyezett)}, jel nélkül {len(jel_nelkul)}")
     except Exception as e:
         print(f"🚨 Képtörlési hiba a mentés után: {type(e).__name__}")
+
+
+def hianyzo_kepek(list_data):
+    """A listán lévő képek közül azok, amelyek nálunk nincsenek meg: az app ezeket
+    pótolja. None, ha most nem tudjuk; a mentést a hiba nem érinti."""
+    try:
+        kepek = kep_azonositok(list_data)
+        if kepek:
+            kepek -= {k["image_id"] for k in kepek_kollekcio.find(
+                {"image_id": {"$in": list(kepek)}}, {"image_id": 1})}
+        return sorted(kepek)
+    except Exception as e:
+        print(f"🚨 A hiányzó képek keresése nem sikerült: {type(e).__name__}")
+        return None
 
 
 def aktiv_tagok_szama(family_id):
@@ -1038,12 +1066,18 @@ def lista_torolve_jelol(family_id):
     A feltöltésből ez nem különböztethető meg egy új listától, ezért a szervernek
     emlékeznie kell. Személyes adatot nem tárol. Nem jár le, mert egy telefon
     hónapokig lehet kikapcsolva.
+
+    A lista képeinek azonosítóját is ide jegyzi egy későbbi takarításhoz: a képek
+    most maradnak, mert a tagok privát listáján még kellhetnek.
     """
     if not family_id:
         return
+    lista = kollekcio.find_one({"family_id": family_id}, {"list_data.items.unit": 1}) or {}
+    kepek = sorted(kep_azonositok(lista.get("list_data")))
     torolt_listak.update_one(
         {"family_id": family_id},
-        {"$setOnInsert": {"deleted_at": int(datetime.now(timezone.utc).timestamp() * 1000)}},
+        {"$setOnInsert": {"deleted_at": int(datetime.now(timezone.utc).timestamp() * 1000)},
+         **({"$addToSet": {"kepek": {"$each": kepek}}} if kepek else {})},
         upsert=True
     )
 
@@ -1082,14 +1116,19 @@ def sync_list():
         return tiltas
 
     # Az új app jelzi, melyik fotót vették le vagy cserélték ki szándékosan.
-    levett = data.get('levett_kepek')
-    levett = {k for k in levett[:500] if isinstance(k, str)} if isinstance(levett, list) else set()
+    levett = kep_jelek(data.get('levett_kepek'))
+    # És azt is, melyiket tette át privát listára úgy, hogy a fájl nála megvan.
+    privat = kep_jelek(data.get('privat_kepek'))
 
-    return _lista_mentese(family_id, user_id, list_data, base_timestamp, levett)
+    return _lista_mentese(family_id, user_id, list_data, base_timestamp, levett, privat)
+
+
+def kep_jelek(ertek):
+    return {k for k in ertek[:500] if isinstance(k, str)} if isinstance(ertek, list) else set()
 
 
 @lista_zar_alatt("lista")
-def _lista_mentese(family_id, user_id, list_data, base_timestamp, levett):
+def _lista_mentese(family_id, user_id, list_data, base_timestamp, levett, privat):
     """A /sync_list zár alatti része: az ütközés-ellenőrzéstől a képtörlésig."""
     regi_csalad = kollekcio.find_one({"family_id": family_id})
 
@@ -1155,10 +1194,12 @@ def _lista_mentese(family_id, user_id, list_data, base_timestamp, levett):
     )
 
     if regi_csalad:
-        lekerult_kepek_torlese(regi_csalad.get("list_data"), list_data, levett)
+        lekerult_kepek_torlese(regi_csalad.get("list_data"), list_data, levett, privat)
+    hianyzo = hianyzo_kepek(list_data)
 
     socketio.emit('list_updated', {"family_id": family_id, "timestamp": server_timestamp}, room=family_id)
-    return jsonify({"status": "success", "timestamp": server_timestamp}), 200
+    return jsonify({"status": "success", "timestamp": server_timestamp,
+                    **({"hianyzo_kepek": hianyzo} if hianyzo is not None else {})}), 200
 
 def nem_letezo_kod_valasz(family_id):
     """A "nincs ilyen lista" válasza. Ha nem is mi töröltük, ez rossz kód:
