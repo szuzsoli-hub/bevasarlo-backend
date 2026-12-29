@@ -1,5 +1,5 @@
 {
-    "last_updated": "2026-12-28 10:43:51",
+    "last_updated": "2026-12-29 04:44:24",
     "flyers": [
         {
             "store": "Aldi",
@@ -102,15 +102,6 @@
         },
         {
             "store": "Spar",
-            "title": "SPAR szórólap, 12.17.–12.28.",
-            "url": "https://www.spar.hu/ajanlatok/spar/261217-1-spar-szorolap",
-            "kategoria": "haztartas",
-            "valid_from": "2026-12-17",
-            "valid_to": "2026-12-28",
-            "valtozat": "SPAR"
-        },
-        {
-            "store": "Spar",
             "title": "SPAR szórólap, 12.27.–12.31.",
             "url": "https://www.spar.hu/ajanlatok/spar/261227-1-spar-szorolap",
             "kategoria": "haztartas",
@@ -126,15 +117,6 @@
             "valid_from": "2027-01-02",
             "valid_to": "2027-01-06",
             "valtozat": "SPAR"
-        },
-        {
-            "store": "Spar",
-            "title": "INTERSPAR szórólap, 12.17.–12.28.",
-            "url": "https://www.spar.hu/ajanlatok/interspar/261217-2-interspar-szorolap",
-            "kategoria": "haztartas",
-            "valid_from": "2026-12-17",
-            "valid_to": "2026-12-28",
-            "valtozat": "INTERSPAR"
         },
         {
             "store": "Spar",
@@ -174,24 +156,6 @@
         },
         {
             "store": "Spar",
-            "title": "SPAR ajándékkatalógus, 11.18.–12.28.",
-            "url": "https://www.spar.hu/ajanlatok/egyeb/261118-1-ajandek-katalogus-2",
-            "kategoria": "haztartas",
-            "valid_from": "2026-11-18",
-            "valid_to": "2026-12-28",
-            "valtozat": "INTERSPAR"
-        },
-        {
-            "store": "Spar",
-            "title": "SPAR karácsonyi ínyenc katalógus, 11.25.–12.28.",
-            "url": "https://www.spar.hu/ajanlatok/egyeb/261125-1-karacsonyi-inyenc-katalogus",
-            "kategoria": "haztartas",
-            "valid_from": "2026-11-25",
-            "valid_to": "2026-12-28",
-            "valtozat": null
-        },
-        {
-            "store": "Spar",
             "title": "SPAR karácsonyi katalógus, 11.05.–12.31.",
             "url": "https://www.spar.hu/ajanlatok/egyeb/261105-6-karacsony-online-katalogus",
             "kategoria": "haztartas",
@@ -207,15 +171,6 @@
             "valid_from": "2027-01-02",
             "valid_to": "2027-01-13",
             "valtozat": "INTERSPAR"
-        },
-        {
-            "store": "Spar",
-            "title": "SPAR játékkatalógus, 11.11.–12.28.",
-            "url": "https://www.spar.hu/ajanlatok/egyeb/261111-1-jatek-katalogus",
-            "kategoria": "egyeb",
-            "valid_from": "2026-11-11",
-            "valid_to": "2026-12-28",
-            "valtozat": null
         },
         {
             "store": "Tesco",
