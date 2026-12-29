@@ -109,8 +109,8 @@ SZABALYOK = {
     "ip_ai":         ("ai",      10 * PERC,  60, ORA),  # /analyze, /ai_quota
     "ip_kodkereses": ("kod",     10 * PERC,  60, ORA),  # nem létező kód keresése, csatlakozása
     "ip_uj_lista":   ("uj_lista",       ORA, 20, ORA),  # új közös lista
-    "ip_kep_ora":    ("kep",            ORA, 30, ORA),  # képfeltöltés (/upload_image)
-    "ip_kep_nap":    ("kep",            NAP, 100, ORA),
+    "ip_kep_ora":    ("kep",            ORA, 100, ORA),  # képfeltöltés (/upload_image)
+    "ip_kep_nap":    ("kep",            NAP, 300, ORA),
     "ip_kupon":      ("kupon",          ORA, 20, ORA),  # kuponbeváltás
     # Egy felhasználótól (Google- vagy RevenueCat-azonosító):
     "f_osszes":      ("minden",   1 * PERC, 300, ORA),  # minden kérés az azonosítójával
