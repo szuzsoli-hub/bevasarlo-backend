@@ -1,5 +1,5 @@
 {
-    "last_updated": "2026-12-29 04:44:24",
+    "last_updated": "2026-12-30 11:41:23",
     "flyers": [
         {
             "store": "Aldi",
@@ -255,20 +255,11 @@
         },
         {
             "store": "Metro",
-            "title": "Metro Ázsiai ízek, 07.01.-tól",
-            "url": "https://katalogus.metro.hu/azsiai-izek-katalogus/page/1",
+            "title": "Metro Élelmiszer és szezonális ajánlataink kiskereskedőknek, jövő hét: 01.02.–01.31.",
+            "url": "https://katalogus.metro.hu/elelmiszer-es-szezonalis-ajanlataink-kiskereskedoknek-2027-01/page/1",
             "kategoria": "haztartas",
-            "valid_from": "2026-07-01",
-            "valid_to": null,
-            "valtozat": null
-        },
-        {
-            "store": "Metro",
-            "title": "Metro Mindenünk a kávé!, 09.01.-tól",
-            "url": "https://katalogus.metro.hu/mindenunk-a-kave-katalogus-apyprpvw6qp9/page/1",
-            "kategoria": "haztartas",
-            "valid_from": "2026-09-01",
-            "valid_to": null,
+            "valid_from": "2027-01-02",
+            "valid_to": "2027-01-31",
             "valtozat": null
         },
         {
@@ -278,6 +269,15 @@
             "kategoria": "haztartas",
             "valid_from": "2026-12-01",
             "valid_to": "2026-12-31",
+            "valtozat": null
+        },
+        {
+            "store": "Metro",
+            "title": "Metro Nagy ajánlatok kiskereskedőknek, jövő hét: 01.02.–01.31.",
+            "url": "https://katalogus.metro.hu/nagyajanlatok-kiskereskedoknek-2027-01/page/1",
+            "kategoria": "haztartas",
+            "valid_from": "2027-01-02",
+            "valid_to": "2027-01-31",
             "valtozat": null
         },
         {
