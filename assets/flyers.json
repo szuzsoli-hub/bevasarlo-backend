@@ -1,5 +1,5 @@
 {
-    "last_updated": "2026-12-30 17:14:33",
+    "last_updated": "2026-12-31 04:44:27",
     "flyers": [
         {
             "store": "Aldi",
@@ -156,15 +156,6 @@
         },
         {
             "store": "Spar",
-            "title": "SPAR állateledel-katalógus, 09.01.-tól",
-            "url": "https://www.spar.hu/ajanlatok/egyeb/260901-1-allateledel-katalogus",
-            "kategoria": "haztartas",
-            "valid_from": "2026-09-01",
-            "valid_to": null,
-            "valtozat": null
-        },
-        {
-            "store": "Spar",
             "title": "SPAR karácsonyi katalógus, 11.05.–12.31.",
             "url": "https://www.spar.hu/ajanlatok/egyeb/261105-6-karacsony-online-katalogus",
             "kategoria": "haztartas",
@@ -228,11 +219,29 @@
         },
         {
             "store": "Auchan",
+            "title": "Auchan heti Hipermarket ajánlataink, 12.31.–01.06.",
+            "url": "https://reklamujsag.auchan.hu/online-katalogusok/2027/tr01/2026-12-31-2027-01-06-heti-hipermarket-ajanlataink/",
+            "kategoria": "haztartas",
+            "valid_from": "2026-12-31",
+            "valid_to": "2027-01-06",
+            "valtozat": "Hipermarket"
+        },
+        {
+            "store": "Auchan",
             "title": "Auchan heti Szupermarket ajánlataink, 12.22.–12.31.",
             "url": "https://reklamujsag.auchan.hu/online-katalogusok/2026/tr52/2026-12-22-31-heti-szupermarket-ajanlataink/",
             "kategoria": "haztartas",
             "valid_from": "2026-12-22",
             "valid_to": "2026-12-31",
+            "valtozat": "Szupermarket"
+        },
+        {
+            "store": "Auchan",
+            "title": "Auchan heti Szupermarket ajánlataink, 12.31.–01.06.",
+            "url": "https://reklamujsag.auchan.hu/online-katalogusok/2027/tr01/2026-12-31-2027-01-06-heti-szupermarket-ajanlataink/",
+            "kategoria": "haztartas",
+            "valid_from": "2026-12-31",
+            "valid_to": "2027-01-06",
             "valtozat": "Szupermarket"
         },
         {
@@ -246,11 +255,11 @@
         },
         {
             "store": "Auchan",
-            "title": "Auchan újévi ajánlataink, 12.17.–12.30.",
-            "url": "https://reklamujsag.auchan.hu/online-katalogusok/2026/tr51/2026-12-17-12-30-ujevi-ajanlataink/",
-            "kategoria": "haztartas",
-            "valid_from": "2026-12-17",
-            "valid_to": "2026-12-30",
+            "title": "Auchan műszaki cikk katalógus, 12.31.–01.13.",
+            "url": "https://reklamujsag.auchan.hu/online-katalogusok/2027/tr01/2026-12-31-2027-01-13-elektronikai-ajanlataink/",
+            "kategoria": "egyeb",
+            "valid_from": "2026-12-31",
+            "valid_to": "2027-01-13",
             "valtozat": "Hipermarket"
         },
         {
