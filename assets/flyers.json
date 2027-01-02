@@ -1,9 +1,9 @@
 {
-    "last_updated": "2027-01-01 12:42:45",
+    "last_updated": "2027-01-02 04:46:20",
     "flyers": [
         {
             "store": "Aldi",
-            "title": "ALDI akciós újság, jövő hét: 01.02.–01.06.",
+            "title": "ALDI akciós újság, 01.02.–01.06.",
             "url": "https://szorolap.aldi.hu/aldi_online_akcios_ujsag_2026_kw53",
             "kategoria": "haztartas",
             "valid_from": "2027-01-02",
@@ -12,19 +12,28 @@
         },
         {
             "store": "Aldi",
-            "title": "ALDI Középső sor, 12.27.-tól",
-            "url": "https://szorolap.aldi.hu/aldi_kozepso_sor_2026_kw52",
+            "title": "ALDI akciós újság, jövő hét: 01.07.–01.13.",
+            "url": "https://szorolap.aldi.hu/aldi_online_akcios_ujsag_2027_kw01",
+            "kategoria": "haztartas",
+            "valid_from": "2027-01-07",
+            "valid_to": "2027-01-13",
+            "valtozat": null
+        },
+        {
+            "store": "Aldi",
+            "title": "ALDI Középső sor, 01.02.-tól",
+            "url": "https://szorolap.aldi.hu/aldi_kozepso_sor_2026_kw53",
             "kategoria": "egyeb",
-            "valid_from": "2026-12-27",
+            "valid_from": "2027-01-02",
             "valid_to": null,
             "valtozat": null
         },
         {
             "store": "Aldi",
-            "title": "ALDI Középső sor, jövő hét: 01.02.-tól",
-            "url": "https://szorolap.aldi.hu/aldi_kozepso_sor_2026_kw53",
+            "title": "ALDI Középső sor, jövő hét: 01.07.-tól",
+            "url": "https://szorolap.aldi.hu/aldi_kozepso_sor_2027_kw01",
             "kategoria": "egyeb",
-            "valid_from": "2027-01-02",
+            "valid_from": "2027-01-07",
             "valid_to": null,
             "valtozat": null
         },
@@ -39,6 +48,15 @@
         },
         {
             "store": "Lidl",
+            "title": "Lidl akciós újság, jövő hét: 01.07.–01.13.",
+            "url": "https://www.lidl.hu/l/hu/ujsag/akcios-ujsag-01-het-2027/ar/0?lf=HHZ",
+            "kategoria": "haztartas",
+            "valid_from": "2027-01-07",
+            "valid_to": "2027-01-13",
+            "valtozat": null
+        },
+        {
+            "store": "Lidl",
             "title": "Lidl regionális akciók – Debrecen, 12.27.–01.03.",
             "url": "https://www.lidl.hu/l/hu/ujsag/regionalis-akciok-debrecen-gizella-utca-52het/ar/0?lf=HHZ",
             "kategoria": "haztartas",
@@ -48,11 +66,29 @@
         },
         {
             "store": "Lidl",
+            "title": "Lidl regionális akciók – Debrecen, jövő hét: 01.07.–01.10.",
+            "url": "https://www.lidl.hu/l/hu/ujsag/regionalis-akciok-debrecen-gizella-utca-01het/ar/0?lf=HHZ",
+            "kategoria": "haztartas",
+            "valid_from": "2027-01-07",
+            "valid_to": "2027-01-10",
+            "valtozat": null
+        },
+        {
+            "store": "Lidl",
             "title": "Lidl nonfood kínálat, 12.27.–01.06.",
             "url": "https://www.lidl.hu/l/hu/ujsag/akcios-ujsag-nonfood-52-het-2026/ar/0?lf=HHZ",
             "kategoria": "egyeb",
             "valid_from": "2026-12-27",
             "valid_to": "2027-01-06",
+            "valtozat": null
+        },
+        {
+            "store": "Lidl",
+            "title": "Lidl nonfood kínálat, jövő hét: 01.07.–01.13.",
+            "url": "https://www.lidl.hu/l/hu/ujsag/akcios-ujsag-nonfood-01-het-2027/ar/0?lf=HHZ",
+            "kategoria": "egyeb",
+            "valid_from": "2027-01-07",
+            "valid_to": "2027-01-13",
             "valtozat": null
         },
         {
@@ -84,8 +120,8 @@
         },
         {
             "store": "Spar",
-            "title": "SPAR szórólap, jövő hét: 01.02.–01.06.",
-            "url": "https://www.spar.hu/ajanlatok/spar/270102-1-spar-szorolap-p",
+            "title": "SPAR szórólap, 01.02.–01.06.",
+            "url": "https://www.spar.hu/ajanlatok/spar/270102-1-spar-szorolap",
             "kategoria": "haztartas",
             "valid_from": "2027-01-02",
             "valid_to": "2027-01-06",
@@ -102,8 +138,8 @@
         },
         {
             "store": "Spar",
-            "title": "INTERSPAR szórólap, jövő hét: 01.02.–01.06.",
-            "url": "https://www.spar.hu/ajanlatok/interspar/270102-2-interspar-szorolap-p",
+            "title": "INTERSPAR szórólap, 01.02.–01.06.",
+            "url": "https://www.spar.hu/ajanlatok/interspar/270102-2-interspar-szorolap",
             "kategoria": "haztartas",
             "valid_from": "2027-01-02",
             "valid_to": "2027-01-06",
@@ -120,7 +156,7 @@
         },
         {
             "store": "Spar",
-            "title": "SPAR market szórólap, jövő hét: 01.02.–01.06.",
+            "title": "SPAR market szórólap, 01.02.–01.06.",
             "url": "https://www.spar.hu/ajanlatok/spar-market/270102-4-spar-market",
             "kategoria": "haztartas",
             "valid_from": "2027-01-02",
@@ -137,17 +173,8 @@
             "valtozat": "SPAR market"
         },
         {
-            "store": "Spar",
-            "title": "INTERSPAR Fehér hetek katalógus, jövő hét: 01.02.–01.13.",
-            "url": "https://www.spar.hu/ajanlatok/interspar/270102-3-interspar-feher-hetek",
-            "kategoria": "egyeb",
-            "valid_from": "2027-01-02",
-            "valid_to": "2027-01-13",
-            "valtozat": "INTERSPAR"
-        },
-        {
             "store": "Tesco",
-            "title": "Tesco Hipermarket akciós újság, jövő hét: 01.02.–01.06.",
+            "title": "Tesco Hipermarket akciós újság, 01.02.–01.06.",
             "url": "https://www.tesco.hu/akciok/katalogusok/hipermarket/tesco-ujsag-2027-01-02/1",
             "kategoria": "haztartas",
             "valid_from": "2027-01-02",
@@ -156,7 +183,7 @@
         },
         {
             "store": "Tesco",
-            "title": "Tesco Szupermarket akciós újság, jövő hét: 01.02.–01.06.",
+            "title": "Tesco Szupermarket akciós újság, 01.02.–01.06.",
             "url": "https://www.tesco.hu/akciok/katalogusok/szupermarket/tesco-ujsag-2027-01-02/1",
             "kategoria": "haztartas",
             "valid_from": "2027-01-02",
@@ -201,7 +228,7 @@
         },
         {
             "store": "Metro",
-            "title": "Metro Élelmiszer és szezonális ajánlataink kiskereskedőknek, jövő hét: 01.02.–01.31.",
+            "title": "Metro Élelmiszer és szezonális ajánlataink kiskereskedőknek, 01.02.–01.31.",
             "url": "https://katalogus.metro.hu/elelmiszer-es-szezonalis-ajanlataink-kiskereskedoknek-2027-01/page/1",
             "kategoria": "haztartas",
             "valid_from": "2027-01-02",
@@ -228,7 +255,7 @@
         },
         {
             "store": "Metro",
-            "title": "Metro Nagy ajánlatok kiskereskedőknek, jövő hét: 01.02.–01.31.",
+            "title": "Metro Nagy ajánlatok kiskereskedőknek, 01.02.–01.31.",
             "url": "https://katalogus.metro.hu/nagyajanlatok-kiskereskedoknek-2027-01/page/1",
             "kategoria": "haztartas",
             "valid_from": "2027-01-02",
